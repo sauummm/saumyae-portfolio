@@ -10,8 +10,8 @@ import type { Project } from '@/types';
 function ProseSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="text-xl font-semibold tracking-tight text-foreground">{title}</h2>
-      <p className="mt-3 leading-relaxed text-muted-foreground">{children}</p>
+      <h2 className="font-serif text-3xl italic text-foreground">{title}</h2>
+      <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{children}</p>
     </section>
   );
 }
@@ -40,19 +40,19 @@ export function CaseStudy({ project }: { project: Project }) {
                 )}
               </div>
             )}
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-foreground">
               {project.title}
             </h1>
-            <p className="mt-3 text-lg text-muted-foreground">{project.tagline}</p>
+            <p className="mt-5 font-serif text-2xl italic text-gradient-brand sm:text-3xl">{project.tagline}</p>
 
-            <dl className="mt-6 flex flex-col gap-4 text-sm sm:flex-row sm:gap-10">
+            <dl className="glass mt-8 flex flex-col gap-4 rounded-3xl p-6 text-sm sm:flex-row sm:gap-10">
               <div>
-                <dt className="font-semibold text-foreground">Role</dt>
-                <dd className="mt-0.5 max-w-md text-muted-foreground">{project.role}</dd>
+                <dt className="text-sm text-muted-foreground">Role</dt>
+                <dd className="mt-1 max-w-md text-foreground">{project.role}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-foreground">Timeframe</dt>
-                <dd className="mt-0.5 text-muted-foreground">{project.timeframe}</dd>
+                <dt className="text-sm text-muted-foreground">Timeframe</dt>
+                <dd className="mt-1 text-foreground">{project.timeframe}</dd>
               </div>
             </dl>
 
@@ -71,7 +71,7 @@ export function CaseStudy({ project }: { project: Project }) {
         {showDisclosure && project.disclosureNote && (
           <aside
             role="note"
-            className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-amber-200 bg-amber-100 p-4 text-sm text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-200"
+            className="mt-8 flex max-w-3xl gap-3 rounded-2xl border border-amber-200 bg-amber-100/80 p-5 backdrop-blur-md text-sm text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-200"
           >
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div>
@@ -84,15 +84,13 @@ export function CaseStudy({ project }: { project: Project }) {
         )}
 
         {/* Body */}
-        <Reveal delay={0.1} className="mt-10 flex max-w-3xl flex-col gap-8">
+        <Reveal delay={0.1} className="glass mt-10 flex max-w-3xl flex-col gap-10 rounded-[2rem] p-7 sm:p-10">
           <ProseSection title="Overview">{project.overview}</ProseSection>
           <ProseSection title="The problem">{project.problem}</ProseSection>
           <ProseSection title="Approach">{project.approach}</ProseSection>
 
           <section>
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Architecture
-            </h2>
+            <h2 className="font-serif text-3xl italic text-foreground">Architecture</h2>
             <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-muted-foreground marker:font-semibold marker:text-accent">
               {project.architectureSteps.map((step) => (
                 <li key={step} className="pl-1 leading-relaxed">

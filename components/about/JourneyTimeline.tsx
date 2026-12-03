@@ -40,7 +40,7 @@ export function JourneyTimeline({ journey }: JourneyTimelineProps) {
   );
 
   return (
-    <div ref={containerRef} className="relative mt-14">
+    <div ref={containerRef} className="relative">
       {/* Track — the full-width, muted "unfilled" path. */}
       <div className="absolute inset-x-0 top-[7px] hidden h-px bg-border sm:block" aria-hidden="true" />
       {/* Fill — draws in from the left as the section scrolls through view. */}
@@ -107,7 +107,7 @@ function JourneyItem({ milestone, index, scrollYProgress, reachProgress, prefers
         )}
         <span className="absolute inset-0 rounded-full bg-linear-to-br from-accent to-accent-2 ring-4 ring-background" />
       </motion.div>
-      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{milestone.date}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{milestone.date}</p>
       <p className="text-sm font-semibold text-foreground">{milestone.title}</p>
       {milestone.org && <p className="text-xs text-muted-foreground">{milestone.org}</p>}
     </motion.div>

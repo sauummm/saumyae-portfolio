@@ -6,48 +6,76 @@
    added specificity at 0 so it never fights component-level overrides. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ------------------------------------------------------------------ *
+ * Tokens. Glass only reads as glass when something colorful moves
+ * behind it, so the page background is the aurora field (see
+ * components/fx/Aurora.tsx), not a flat color. Sections are transparent.
+ * ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #0f1115;
-  --muted: #f4f5f7;
-  --muted-foreground: #5b6270;
-  --card: #ffffff;
-  --border: #e5e7eb;
+  --background: #eceef8;
+  --foreground: #0d0e1a;
+  --muted: rgba(255, 255, 255, 0.5);
+  --muted-foreground: #4f5468;
+  --card: rgba(255, 255, 255, 0.55);
+  --border: rgba(13, 14, 26, 0.1);
   --ring: #4f46e5;
   --accent: #4f46e5;
   --accent-foreground: #ffffff;
-  /* Gradient companions to --accent — used for gradient text/buttons/glows
-     so the site reads as one cohesive brand gradient rather than random color. */
-  --accent-2: #d946ef;
-  --accent-3: #06b6d4;
-  --gradient-brand: linear-gradient(135deg, var(--accent), var(--accent-2));
-  /* A second, distinct hue family (blue/emerald/amber/rose) — used for
-     per-section background moods and per-project-card hover colors, kept
-     separate from --accent/-2/-3 so the site isn't just one gradient at
-     different opacities everywhere. */
+  --accent-2: #c026d3;
+  --accent-3: #0891b2;
+  --gradient-brand: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
   --palette-blue: #2563eb;
   --palette-emerald: #059669;
   --palette-amber: #d97706;
   --palette-rose: #e11d48;
+
+  /* Glass material */
+  --glass-tint: rgba(255, 255, 255, 0.52);
+  --glass-tint-2: rgba(255, 255, 255, 0.22);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 1px 1px rgba(13, 14, 26, 0.04), 0 24px 60px -24px rgba(49, 46, 129, 0.28);
+  --glass-spot: rgba(255, 255, 255, 0.55);
+
+  /* Aurora blobs */
+  --aurora-1: #a5b4fc;
+  --aurora-2: #f0abfc;
+  --aurora-3: #67e8f9;
+  --aurora-4: #fcd34d;
+  --grain-opacity: 0.09;
+  --extrude: #4338ca;
 }
 
 .dark {
-  --background: #0a0a0c;
-  --foreground: #edeef1;
-  --muted: #16171b;
-  --muted-foreground: #9a9fa8;
-  --card: #111214;
-  --border: #26282d;
-  --ring: #818cf8;
-  --accent: #6366f1;
-  --accent-foreground: #ffffff;
-  --accent-2: #e879f9;
-  --accent-3: #22d3ee;
-  --gradient-brand: linear-gradient(135deg, var(--accent), var(--accent-2));
-  --palette-blue: #3b82f6;
-  --palette-emerald: #10b981;
-  --palette-amber: #f59e0b;
+  --background: #05050b;
+  --foreground: #f2f3f8;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a3a8bb;
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --ring: #a5b4fc;
+  --accent: #818cf8;
+  --accent-foreground: #05050b;
+  --accent-2: #f0abfc;
+  --accent-3: #67e8f9;
+  --palette-blue: #60a5fa;
+  --palette-emerald: #34d399;
+  --palette-amber: #fbbf24;
   --palette-rose: #fb7185;
+
+  --glass-tint: rgba(255, 255, 255, 0.075);
+  --glass-tint-2: rgba(255, 255, 255, 0.02);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-rim: rgba(255, 255, 255, 0.32);
+  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  --glass-spot: rgba(255, 255, 255, 0.09);
+
+  --aurora-1: #4338ca;
+  --aurora-2: #a21caf;
+  --aurora-3: #0e7490;
+  --aurora-4: #b45309;
+  --grain-opacity: 0.07;
+  --extrude: #312e81;
 }
 
 /* `inline` makes generated utilities (bg-background, text-foreground, ...)
@@ -69,9 +97,11 @@
   --color-palette-emerald: var(--palette-emerald);
   --color-palette-amber: var(--palette-amber);
   --color-palette-rose: var(--palette-rose);
+  --color-glass-edge: var(--glass-edge);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
 }
 
 html {
@@ -84,31 +114,182 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-/* Gradient text — headline/name accents. Falls back to solid --accent if a
-   browser doesn't support background-clip: text (still readable, just flat). */
+::selection {
+  background-color: var(--accent-2);
+  color: #05050b;
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- *
+   * .glass — the one material the whole site is cut from.
+   *   - a two-stop tint so the top-left catches more light
+   *   - backdrop blur + saturation so the aurora behind reads as
+   *     frosted color, not grey
+   *   - ::before: a 1px specular rim, bright at the top-left and
+   *     fading out, drawn with a mask so it only paints the border ring
+   *   - ::after: a soft spotlight that tracks the pointer (--mx/--my are
+   *     set by components/fx/PointerTracker.tsx)
+   * Lives in @layer components so utility classes still win over it.
+   * ---------------------------------------------------------------- */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(150deg, var(--glass-tint), var(--glass-tint-2));
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-rim),
+      var(--glass-shadow);
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      var(--glass-rim),
+      transparent 32%,
+      transparent 64%,
+      color-mix(in oklab, var(--accent-2) 55%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .glass-spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, -200%),
+      var(--glass-spot),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+  }
+
+  .glass-spot:hover::after,
+  .glass-spot:focus-within::after {
+    opacity: 1;
+  }
+
+  /* A thinner, cheaper variant for small chips and pills. */
+  .glass-chip {
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 0 var(--glass-rim);
+  }
+}
+
+/* Gradient text — headline accents. Falls back to solid --accent. */
 .text-gradient-brand {
   color: var(--accent);
   background-image: var(--gradient-brand);
+  background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
 }
 
-::selection {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
+/* Extruded 3D display text — the hero name. A stack of hard, offset
+   text-shadows builds the side wall of each letter (twelve thin layers that
+   shade smoothly from a tint of the letter's own color into deep indigo), then three soft
+   shadows drop it onto the page. Offsets are in em so the depth scales with
+   the font size. */
+.text-3d {
+  text-shadow:
+    0.003em 0.0045em 0 color-mix(in oklab, currentColor 75%, var(--extrude)),
+    0.006em 0.0090em 0 color-mix(in oklab, currentColor 68%, var(--extrude)),
+    0.009em 0.0135em 0 color-mix(in oklab, currentColor 61%, var(--extrude)),
+    0.012em 0.0180em 0 color-mix(in oklab, currentColor 55%, var(--extrude)),
+    0.015em 0.0225em 0 color-mix(in oklab, currentColor 48%, var(--extrude)),
+    0.018em 0.0270em 0 color-mix(in oklab, currentColor 41%, var(--extrude)),
+    0.021em 0.0315em 0 color-mix(in oklab, currentColor 34%, var(--extrude)),
+    0.024em 0.0360em 0 color-mix(in oklab, currentColor 27%, var(--extrude)),
+    0.027em 0.0405em 0 color-mix(in oklab, currentColor 20%, var(--extrude)),
+    0.030em 0.0450em 0 color-mix(in oklab, currentColor 14%, var(--extrude)),
+    0.033em 0.0495em 0 color-mix(in oklab, currentColor 7%, var(--extrude)),
+    0.036em 0.0540em 0 color-mix(in oklab, currentColor 0%, var(--extrude)),
+    0.04em 0.07em 0.04em rgba(0, 0, 0, 0.3),
+    0.05em 0.1em 0.1em rgba(0, 0, 0, 0.25),
+    0.06em 0.16em 0.22em rgba(0, 0, 0, 0.2);
+}
+
+/* Hollow display text — used for the giant footer signature. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+@keyframes gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* --------------------------- Aurora field --------------------------- */
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(12vw, 8vh, 0) scale(1.15); }
+  66% { transform: translate3d(-6vw, 14vh, 0) scale(0.9); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50% { transform: translate3d(-14vw, -10vh, 0) scale(0.85); }
+}
+@keyframes aurora-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10vw, -12vh, 0) rotate(40deg); }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+}
+
+/* ----------------------------- Marquee ------------------------------ */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 /* Feathers the About-section headshot's rectangular edges so its own flat
-   studio backdrop dissolves into the glow behind it, instead of showing a
-   hard photo boundary. Two linear-gradient fades (one per axis) combined via
-   `intersect` soften all four edges of the actual rectangle — a radial
-   vignette here cut unevenly into the shoulders/hair because the photo's
-   content doesn't follow an oval. */
+   studio backdrop dissolves into the glass frame around it. Two linear
+   fades (one per axis) combined via `intersect` soften all four edges. */
 .headshot-fade {
   mask-image:
-    linear-gradient(to right, transparent, black 30%, black 70%, transparent),
-    linear-gradient(to bottom, transparent, black 14%, black 82%, transparent);
+    linear-gradient(to right, transparent, black 22%, black 78%, transparent),
+    linear-gradient(to bottom, transparent, black 10%, black 80%, transparent);
   mask-composite: intersect;
 }
 

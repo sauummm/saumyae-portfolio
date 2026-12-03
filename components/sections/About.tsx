@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
-import { Section } from '@/components/ui/Section';
+import { SectionHeader } from '@/components/ui/Section';
+import { Container } from '@/components/ui/Container';
 import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 import { Reveal } from '@/components/motion/Reveal';
 import { JourneyTimeline } from '@/components/about/JourneyTimeline';
@@ -19,67 +20,68 @@ const headshot: Asset = {
 
 export function About() {
   return (
-    // Heading is rendered inside the grid below (not passed as Section's
-    // own eyebrow/title) so the photo column starts flush with it, instead
-    // of only alongside the paragraphs — Section would otherwise place the
-    // heading full-width above the whole grid, starting the photo a row too low.
-    <Section id="about" tint="ocean">
-      <div className="grid grid-cols-1 gap-10 sm:grid-cols-[minmax(0,1fr)_240px] sm:items-start">
-        <Reveal x={-24} y={0} className="flex flex-col gap-4 text-muted-foreground">
-          <div className="max-w-2xl">
-            <p className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-gradient-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-linear-to-br from-accent to-accent-2" aria-hidden="true" />
-              My Story
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Why I build end to end
-            </h2>
+    // Header is rendered inside the grid (not via Section's own props) so
+    // the photo column starts flush with the headline.
+    <section id="about" className="relative scroll-mt-28 py-20 sm:py-32">
+      <Container>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+          <div>
+            <SectionHeader title="Why I build *end to end*" className="mb-10" />
+
+            <Reveal>
+              <p className="text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-[1.9rem]">
+                I never wanted to own just one layer of a product. In college I kept gravitating
+                toward the pieces that connected everything —{' '}
+                <span className="font-serif italic text-gradient-brand">the API, the data model, the UI on top</span>{' '}
+                — so when it was time to specialize, I didn&apos;t.
+              </p>
+            </Reveal>
+            <div className="mt-8 grid grid-cols-1 gap-6 text-muted-foreground sm:grid-cols-2">
+              <Reveal delay={0.1}>
+                <p className="leading-relaxed">
+                  Today I&apos;m a full-stack engineer building enterprise systems: ASP.NET Core
+                  APIs, Angular frontends, SQL Server underneath, shipped on Azure.
+                </p>
+              </Reveal>
+              <Reveal delay={0.2}>
+                <p className="leading-relaxed">
+                  Outside day-to-day enterprise work, I follow the problems that stretch me — a
+                  computer-vision safety system for railway platforms, an offline RAG chatbot built
+                  solo for a hackathon judged by a clinical-data nonprofit. Same habit every time:
+                  understand the whole pipeline before trusting any one layer of it.
+                </p>
+              </Reveal>
+            </div>
           </div>
-          <p className="leading-relaxed">
-            I never wanted to own just one layer of a product. In college I kept gravitating
-            toward the pieces that connected everything — the API, the data model, the UI on
-            top — so when it was time to specialize, I didn&apos;t. Today I&apos;m a full-stack
-            engineer building enterprise systems: ASP.NET Core APIs, Angular
-            frontends, SQL Server underneath, shipped on Azure.
-          </p>
-          <p className="leading-relaxed">
-            Outside day-to-day enterprise work, I follow the problems that stretch me — a
-            computer-vision safety system for railway platforms, an offline RAG chatbot built
-            solo for a hackathon judged by a clinical-data nonprofit. Same habit every time:
-            understand the whole pipeline before trusting any one layer of it.
-          </p>
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-            Based in {site.location}
-          </p>
-        </Reveal>
 
-        {/* aspect-[637/880] matches the source photo's own crop — keeping the
-            container's ratio equal to the image's means object-cover does
-            zero additional cropping on top of it. A mismatched ratio here
-            (e.g. aspect-square) is what was slicing into the top of the head
-            before.
-            `.headshot-fade` (globals.css) feathers all four edges of the
-            actual rectangle — deep, extensive fade zones rather than a thin
-            edge — so the photo's flat studio backdrop dissolves gradually
-            into the section's own background instead of stopping at a
-            visible line. No colored glow behind it — that read as an odd
-            tinted halo rather than a natural blend. */}
-        <Reveal x={24} y={0} delay={0.15} className="relative w-full sm:w-60">
-          <PlaceholderImage
-            asset={headshot}
-            className="headshot-fade aspect-[637/880] w-full sm:w-60 bg-transparent"
-            sizes="(min-width: 640px) 240px, 100vw"
-          />
-        </Reveal>
-      </div>
+          {/* The headshot sits in a tilted glass frame that straightens on
+              hover. aspect-[637/880] matches the source photo's own crop, so
+              object-cover does zero extra cropping. `.headshot-fade` feathers
+              the photo's flat studio backdrop into the glass. */}
+          <Reveal x={30} y={0} delay={0.2} className="relative mx-auto w-full max-w-[320px] lg:mt-24">
+            <div className="glass group rotate-[2.5deg] rounded-[2.25rem] p-3 transition-transform duration-700 hover:rotate-0">
+              <div className="relative overflow-hidden rounded-[1.75rem] bg-linear-to-b from-accent/25 via-accent-2/15 to-accent-3/20">
+                <PlaceholderImage
+                  asset={headshot}
+                  className="headshot-fade aspect-[637/880] w-full bg-transparent transition-transform duration-700 group-hover:scale-[1.04]"
+                  sizes="(min-width: 1024px) 320px, 90vw"
+                />
+              </div>
+              <p className="glass-chip absolute -bottom-4 -left-4 flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-foreground">
+                <MapPin className="h-3.5 w-3.5 text-accent-2" aria-hidden="true" />
+                Based in {site.location}
+              </p>
+            </div>
+          </Reveal>
+        </div>
 
-      {/* The journey — a compact, real chronology (dates mirror
-          content/education.ts / content/experience.ts exactly) rendered as
-          a connected strip rather than the vertical TimelineItem used
-          further down the page, so it reads as a distinct "how I got here"
-          beat rather than a duplicate of the Track Record section. */}
-      <JourneyTimeline journey={journey} />
-    </Section>
+        {/* The journey — a compact, real chronology (dates mirror
+            content/education.ts / content/experience.ts exactly) rendered as
+            a connected strip, distinct from the Track Record timeline. */}
+        <div className="glass mt-20 rounded-[2rem] p-7 sm:p-10">
+          <JourneyTimeline journey={journey} />
+        </div>
+      </Container>
+    </section>
   );
 }

@@ -8,43 +8,57 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border">
-      <Container className="flex flex-col items-start gap-4 border-b border-border py-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-lg font-semibold text-foreground">Got an idea worth building? Let&apos;s talk.</p>
-        <LinkButton href="#contact" size="lg">
-          Start a project
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </LinkButton>
-      </Container>
-
-      <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-foreground">{site.name}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{site.role}</p>
+    <footer className="relative overflow-hidden pt-10">
+      <Container>
+        <div className="glass flex flex-col items-start gap-6 rounded-[2rem] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Got an idea <span className="font-serif font-normal italic text-gradient-brand">worth building?</span>
+          </p>
+          <LinkButton href="/#contact" size="lg">
+            Start a project
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </LinkButton>
         </div>
 
-        <div className="flex items-center gap-4">
-          {site.social.map((link) => {
-            const external = link.href.startsWith('http');
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-                aria-label={link.label}
-                className="text-muted-foreground transition-[color,transform] duration-200 hover:scale-110 hover:text-accent"
-              >
-                <SocialIcon icon={link.icon} className="h-5 w-5" />
-              </a>
-            );
-          })}
-        </div>
+        <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-foreground">{site.name}</p>
+            <p className="mt-1 font-serif text-base italic text-muted-foreground">{site.role}</p>
+          </div>
 
-        <p className="text-xs text-muted-foreground">
-          © {year} {site.name}. Built with Next.js &amp; Tailwind CSS.
-        </p>
+          <div className="flex items-center gap-2">
+            {site.social.map((link) => {
+              const external = link.href.startsWith('http');
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  aria-label={link.label}
+                  className="glass-chip flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-[color,transform] duration-300 hover:-translate-y-1 hover:text-foreground"
+                >
+                  <SocialIcon icon={link.icon} className="h-[18px] w-[18px]" />
+                </a>
+              );
+            })}
+          </div>
+
+          <p className="text-xs text-muted-foreground">
+            © {year} {site.name}. Built with Next.js &amp; Tailwind CSS.
+          </p>
+        </div>
       </Container>
+
+      {/* The signature — the name again, enormous and hollow, bleeding off
+          the bottom edge. Decorative; the name is already in the row above. */}
+      <p
+        aria-hidden="true"
+        className="text-outline pointer-events-none mt-10 -mb-[0.22em] select-none whitespace-nowrap text-center text-[13.5vw] font-black leading-none tracking-[-0.06em]"
+      >
+        {site.name.split(' ')[0]}
+        <span className="font-serif font-normal italic tracking-[-0.02em]">{site.name.split(' ').slice(1).join(' ')}</span>
+      </p>
     </footer>
   );
 }

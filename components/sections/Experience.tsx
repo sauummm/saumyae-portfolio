@@ -4,7 +4,7 @@ import { experience } from '@/content/experience';
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Track Record" title="Where I’ve delivered" tint="sunset">
+    <Section id="experience" title="Where I’ve *delivered*">
       <div>
         {experience.map((entry, index) => (
           <TimelineItem

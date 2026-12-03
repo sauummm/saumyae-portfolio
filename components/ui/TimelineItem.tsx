@@ -21,15 +21,15 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
 
   return (
     <motion.div
-      className="relative flex gap-6 pb-10 last:pb-0"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className="relative flex gap-5 pb-6 last:pb-0 sm:gap-8"
+      initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="flex flex-col items-center">
         <motion.span
-          className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-linear-to-br from-accent to-accent-2 ring-4 ring-accent/20"
+          className="mt-8 h-3.5 w-3.5 shrink-0 rounded-full bg-linear-to-br from-accent to-accent-2 shadow-[0_0_20px_2px_var(--accent)] ring-4 ring-accent/20"
           aria-hidden="true"
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
@@ -38,7 +38,7 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
         />
         {!isLast && (
           <motion.span
-            className="mt-2 w-px flex-1 bg-linear-to-b from-accent/50 to-border"
+            className="mt-2 w-px flex-1 bg-linear-to-b from-accent/60 via-accent-2/30 to-transparent"
             aria-hidden="true"
             style={{ transformOrigin: 'top' }}
             initial={{ scaleY: 0 }}
@@ -49,19 +49,19 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
         )}
       </div>
 
-      <div className="flex-1 pb-2">
+      <div className="glass glass-spot flex-1 rounded-[1.75rem] p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-base font-semibold text-foreground">
+          <h3 className="text-2xl font-semibold tracking-tight text-foreground">
             {entry.role}
             {entry.company && (
-              <span className="font-normal text-muted-foreground"> · {entry.company}</span>
+              <span className="font-serif font-normal italic text-muted-foreground"> at {entry.company}</span>
             )}
           </h3>
-          <p className="shrink-0 text-sm text-muted-foreground">{dateLabel}</p>
+          <p className="glass-chip shrink-0 rounded-full px-3 py-1 text-xs text-muted-foreground">{dateLabel}</p>
         </div>
-        <p className="text-sm text-muted-foreground">{entry.location}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{entry.location}</p>
 
-        <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground marker:text-accent">
+        <ul className="mt-5 flex list-disc flex-col gap-2.5 pl-5 text-[15px] text-muted-foreground marker:text-accent-2">
           {entry.bullets.map((bullet) => (
             <li key={bullet} className="pl-1 leading-relaxed">
               {bullet}
@@ -70,7 +70,7 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
         </ul>
 
         {entry.stack && entry.stack.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-5 flex flex-wrap gap-1.5">
             {entry.stack.map((tech) => (
               <Badge key={tech} variant="outline">
                 {tech}

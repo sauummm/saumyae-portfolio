@@ -7,18 +7,18 @@ import { achievements } from '@/content/certifications';
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="Credentials" title="Education & credentials" tint="forest">
+    <Section id="education" title="Education & *credentials*">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           {education.map((entry, index) => (
             <Reveal key={entry.institution} delay={index * 0.08}>
               <Card>
-                <div className="flex items-start gap-3">
-                  <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <div className="flex items-start gap-4">
+                  <span className="glass-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><GraduationCap className="h-5 w-5 text-accent" aria-hidden="true" /></span>
                   <div>
-                    <h3 className="font-semibold text-foreground">{entry.degree}</h3>
-                    <p className="text-sm text-muted-foreground">{entry.institution}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground">{entry.degree}</h3>
+                    <p className="font-serif text-lg italic text-muted-foreground">{entry.institution}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {entry.startDate} – {entry.endDate}
                       {entry.gpa && ` · GPA ${entry.gpa}`}
                     </p>
@@ -30,14 +30,11 @@ export function Education() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Achievements
-          </h3>
           {achievements.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <Card>
-                <div className="flex items-start gap-3">
-                  <Award className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <div className="flex items-start gap-4">
+                  <span className="glass-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><Award className="h-5 w-5 text-accent-2" aria-hidden="true" /></span>
                   <div>
                     {item.url ? (
                       <a

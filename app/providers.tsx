@@ -5,8 +5,9 @@ import { MotionConfig } from 'motion/react';
 import type { ReactNode } from 'react';
 
 /**
- * Light-first, no system-preference override (deliberate — matches the
- * site's chosen light-first visual style rather than deferring to the OS).
+ * Dark-first, no system-preference override (deliberate — the glass
+ * material and aurora backdrop are designed to glow against the night;
+ * light mode is a fully supported frosted-pastel alternative via the toggle).
  * next-themes injects its own blocking inline script to avoid a flash of
  * the wrong theme on load; pair with `<html suppressHydrationWarning>`.
  *
@@ -19,7 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="light"
+      defaultTheme="dark"
       enableSystem={false}
       disableTransitionOnChange
     >

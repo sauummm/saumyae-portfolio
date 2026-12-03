@@ -60,7 +60,7 @@ export default async function ProjectPage({
 
   return (
     <div>
-      <Container className="pt-8">
+      <Container className="pt-28 sm:pt-32">
         <LinkButton href="/#projects" variant="ghost" size="sm">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to projects

@@ -11,8 +11,8 @@ export function Card({ hover = true, className, children, ...props }: CardProps)
   return (
     <motion.div
       className={cn(
-        'rounded-xl border border-border bg-card p-6 shadow-sm transition-[border-color,box-shadow] duration-300',
-        hover && 'hover:border-accent/40 hover:shadow-xl hover:shadow-accent/15',
+        'glass glass-spot rounded-3xl p-6 sm:p-7 transition-[border-color,box-shadow] duration-300',
+        hover && 'hover:border-accent/40',
         className
       )}
       {...(hover ? { whileHover: { y: -6, scale: 1.01 }, transition: { type: 'spring', stiffness: 300, damping: 22 } } : {})}

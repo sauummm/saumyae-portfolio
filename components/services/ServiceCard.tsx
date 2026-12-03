@@ -2,15 +2,11 @@
 
 import { useState, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
-import { RotateCw, Layers, BrainCircuit, Cloud, Camera, type LucideIcon } from 'lucide-react';
+import { Plus, Layers, BrainCircuit, Cloud, Camera, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
-import { PALETTE_GLOW, PALETTE_SOLID_BG } from '@/lib/accentColors';
+import { PALETTE_GLOW, PALETTE_ORB, PALETTE_SOLID_BG } from '@/lib/accentColors';
 import { cn } from '@/lib/utils';
 import type { Service } from '@/types';
-
-// Shared with ProjectCard's own CARD_HEIGHT — same fixed height convention,
-// required since both flip faces stack via `absolute inset-0`.
-const CARD_HEIGHT = 'h-72';
 
 // Resolved here (not passed in from Skills.tsx, a Server Component) because
 // a lucide-react icon is a function reference — not serializable across the
@@ -27,21 +23,21 @@ interface ServiceCardProps {
 }
 
 /**
- * Unlike ProjectCard, this tile is a `<Link>` to nowhere — a tap on a touch
- * device has no navigation fallback, so CSS-only `:hover`/`:focus-within`
- * would leave the back face permanently unreachable there. `flipped` is a
- * pinned toggle (click / Enter / Space) layered on top of the same CSS flip;
- * applied as an inline style so it always wins over the hover/focus classes
- * without fighting them for specificity.
+ * A glass tile that unfolds. At rest: icon and title.
+ * On hover / keyboard focus / tap, the description and tags expand in
+ * beneath the title (a grid-rows 0fr → 1fr transition, so the height
+ * animates to the content's natural size) and the title rides up with it.
+ *
+ * Hover alone would leave touch users stuck, so `open` is also a pinned
+ * toggle (click / Enter / Space), exposed via aria-expanded.
+ * (Glass + backdrop-filter doesn't survive 3D transforms reliably, which is
+ * why this unfolds instead of flipping like the old design.)
  */
 export function ServiceCard({ service }: ServiceCardProps) {
-  const [flipped, setFlipped] = useState(false);
+  const [open, setOpen] = useState(false);
   const Icon = ICON_MAP[service.icon];
-  const accent = PALETTE_GLOW[service.accentColor];
-  const badge = PALETTE_SOLID_BG[service.accentColor];
 
-  const toggle = () => setFlipped((prev) => !prev);
-
+  const toggle = () => setOpen((prev) => !prev);
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -53,57 +49,53 @@ export function ServiceCard({ service }: ServiceCardProps) {
     <motion.div
       role="button"
       tabIndex={0}
-      aria-pressed={flipped}
+      aria-expanded={open}
+      data-open={open}
       onClick={toggle}
       onKeyDown={handleKeyDown}
       className={cn(
-        'group block [perspective:1000px] cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        CARD_HEIGHT
+        'group glass glass-spot relative flex h-full min-h-[22rem] cursor-pointer flex-col overflow-hidden rounded-[1.75rem] p-6 transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        PALETTE_GLOW[service.accentColor]
       )}
-      whileHover={{ y: -6, scale: 1.01 }}
+      whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
     >
-      <div
+      {/* Colored light pooled under the glass. */}
+      <span
         className={cn(
-          'relative [transform-style:preserve-3d] transition-transform duration-500 group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]',
-          CARD_HEIGHT
+          'pointer-events-none absolute -right-16 -top-16 -z-10 h-44 w-44 rounded-full opacity-30 blur-3xl transition-all duration-700 group-hover:scale-150 group-hover:opacity-60 group-data-[open=true]:scale-150 group-data-[open=true]:opacity-60',
+          PALETTE_ORB[service.accentColor]
         )}
-        style={flipped ? { transform: 'rotateY(180deg)' } : undefined}
-      >
-        {/* Front face — name only, plus a hint that there's more on hover/tap. */}
-        <div
-          className={cn(
-            'absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-6 text-center shadow-sm transition-shadow duration-500 [backface-visibility:hidden]',
-            accent
-          )}
-        >
-          <span className={cn('flex h-12 w-12 items-center justify-center rounded-full text-white', badge)}>
-            <Icon className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h3 className="text-lg font-semibold text-foreground">{service.title}</h3>
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <RotateCw className="h-3 w-3" aria-hidden="true" />
-            Tap or hover for details
-          </p>
-        </div>
+        aria-hidden="true"
+      />
 
-        {/* Back face — pre-rotated 180° so it lands right-side-up once the flipper rotates into view. */}
-        <div
-          className={cn(
-            'absolute inset-0 flex flex-col gap-3 rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow duration-500 [backface-visibility:hidden] [transform:rotateY(180deg)]',
-            accent
-          )}
-        >
-          <h3 className="text-base font-semibold leading-snug text-foreground">{service.title}</h3>
-          <p className="line-clamp-5 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
-          <div className="mt-auto flex flex-wrap gap-1.5">
-            {service.tags.map((tag) => (
-              <Badge key={tag} variant="outline">
-                {tag}
-              </Badge>
-            ))}
+      <span className={cn('flex h-12 w-12 items-center justify-center rounded-2xl text-white', PALETTE_SOLID_BG[service.accentColor])}>
+        <Icon className="h-6 w-6" aria-hidden="true" />
+      </span>
+
+      <div className="mt-auto">
+        <h3 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">{service.title}</h3>
+
+        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] group-data-[open=true]:grid-rows-[1fr]">
+          <div className="overflow-hidden">
+            <p className="pt-3 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {service.tags.map((tag) => (
+                <Badge key={tag} variant="outline">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
           </div>
         </div>
+
+        <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Plus
+            className="h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-45 group-data-[open=true]:rotate-45"
+            aria-hidden="true"
+          />
+          Details
+        </p>
       </div>
     </motion.div>
   );

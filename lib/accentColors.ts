@@ -1,13 +1,22 @@
 import type { PaletteColor } from '@/types';
 
 // Literal strings (not interpolated) so Tailwind's JIT can find them — shared
-// by ProjectCard and ServiceCard so each item's flip/hover accent stays in
-// one place instead of duplicated per component.
+// by ProjectCard and ServiceCard so each item's hover accent stays in one place.
+
+/** Glass edge tint on hover. */
 export const PALETTE_GLOW: Record<PaletteColor, string> = {
-  blue: 'group-hover:border-palette-blue/40 group-hover:shadow-xl group-hover:shadow-palette-blue/20',
-  emerald: 'group-hover:border-palette-emerald/40 group-hover:shadow-xl group-hover:shadow-palette-emerald/20',
-  amber: 'group-hover:border-palette-amber/40 group-hover:shadow-xl group-hover:shadow-palette-amber/20',
-  rose: 'group-hover:border-palette-rose/40 group-hover:shadow-xl group-hover:shadow-palette-rose/20',
+  blue: 'group-hover:border-palette-blue/50 group-focus-visible:border-palette-blue/50',
+  emerald: 'group-hover:border-palette-emerald/50 group-focus-visible:border-palette-emerald/50',
+  amber: 'group-hover:border-palette-amber/50 group-focus-visible:border-palette-amber/50',
+  rose: 'group-hover:border-palette-rose/50 group-focus-visible:border-palette-rose/50',
+};
+
+/** A soft pool of colored light that sits *under* the glass and swells on hover. */
+export const PALETTE_ORB: Record<PaletteColor, string> = {
+  blue: 'bg-palette-blue',
+  emerald: 'bg-palette-emerald',
+  amber: 'bg-palette-amber',
+  rose: 'bg-palette-rose',
 };
 
 export const PALETTE_TEXT: Record<PaletteColor, string> = {
@@ -18,8 +27,8 @@ export const PALETTE_TEXT: Record<PaletteColor, string> = {
 };
 
 export const PALETTE_SOLID_BG: Record<PaletteColor, string> = {
-  blue: 'bg-palette-blue',
-  emerald: 'bg-palette-emerald',
-  amber: 'bg-palette-amber',
-  rose: 'bg-palette-rose',
+  blue: 'bg-palette-blue shadow-[0_10px_30px_-6px_var(--palette-blue)]',
+  emerald: 'bg-palette-emerald shadow-[0_10px_30px_-6px_var(--palette-emerald)]',
+  amber: 'bg-palette-amber shadow-[0_10px_30px_-6px_var(--palette-amber)]',
+  rose: 'bg-palette-rose shadow-[0_10px_30px_-6px_var(--palette-rose)]',
 };

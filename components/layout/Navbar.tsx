@@ -76,7 +76,7 @@ export function Navbar() {
         >
           {/* Reuses the skip-link's #main-content target rather than adding a second id for "top". */}
           <Link href="/#main-content" className="group flex items-center gap-2.5 rounded-full pr-2" aria-label={`${site.name} — back to top`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[conic-gradient(from_140deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent))] font-serif text-lg italic text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-transform duration-500 group-hover:rotate-[360deg]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[conic-gradient(from_140deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent))] font-serif text-lg italic text-accent-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-transform duration-500 group-hover:rotate-[360deg]">
               {initials}
             </span>
             <span className="hidden text-sm font-semibold tracking-tight text-foreground lg:inline">{site.name}</span>

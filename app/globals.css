@@ -12,17 +12,17 @@
  * components/fx/Aurora.tsx), not a flat color. Sections are transparent.
  * ------------------------------------------------------------------ */
 :root {
-  --background: #eceef8;
-  --foreground: #0d0e1a;
+  --background: #f1f1ef;
+  --foreground: #0a0a0a;
   --muted: rgba(255, 255, 255, 0.5);
-  --muted-foreground: #4f5468;
+  --muted-foreground: #52525b;
   --card: rgba(255, 255, 255, 0.55);
   --border: rgba(13, 14, 26, 0.1);
-  --ring: #4f46e5;
-  --accent: #4f46e5;
+  --ring: #4d7c0f;
+  --accent: #4d7c0f;
   --accent-foreground: #ffffff;
-  --accent-2: #c026d3;
-  --accent-3: #0891b2;
+  --accent-2: #18181b;
+  --accent-3: #71717a;
   --gradient-brand: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
   --palette-blue: #2563eb;
   --palette-emerald: #059669;
@@ -34,30 +34,30 @@
   --glass-tint-2: rgba(255, 255, 255, 0.22);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-rim: rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 1px 1px rgba(13, 14, 26, 0.04), 0 24px 60px -24px rgba(49, 46, 129, 0.28);
+  --glass-shadow: 0 1px 1px rgba(10, 10, 10, 0.04), 0 24px 60px -24px rgba(24, 24, 27, 0.25);
   --glass-spot: rgba(255, 255, 255, 0.55);
 
   /* Aurora blobs */
-  --aurora-1: #a5b4fc;
-  --aurora-2: #f0abfc;
-  --aurora-3: #67e8f9;
-  --aurora-4: #fcd34d;
+  --aurora-1: #d4d4d8;
+  --aurora-2: #e4e4e7;
+  --aurora-3: #d9f99d;
+  --aurora-4: #a1a1aa;
   --grain-opacity: 0.09;
-  --extrude: #4338ca;
+  --extrude: #3f3f46;
 }
 
 .dark {
-  --background: #05050b;
-  --foreground: #f2f3f8;
+  --background: #09090b;
+  --foreground: #fafafa;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #a3a8bb;
+  --muted-foreground: #a1a1aa;
   --card: rgba(255, 255, 255, 0.05);
   --border: rgba(255, 255, 255, 0.1);
-  --ring: #a5b4fc;
-  --accent: #818cf8;
-  --accent-foreground: #05050b;
-  --accent-2: #f0abfc;
-  --accent-3: #67e8f9;
+  --ring: #c6f432;
+  --accent: #c6f432;
+  --accent-foreground: #09090b;
+  --accent-2: #f4f4f5;
+  --accent-3: #a1a1aa;
   --palette-blue: #60a5fa;
   --palette-emerald: #34d399;
   --palette-amber: #fbbf24;
@@ -70,12 +70,12 @@
   --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
   --glass-spot: rgba(255, 255, 255, 0.09);
 
-  --aurora-1: #4338ca;
-  --aurora-2: #a21caf;
-  --aurora-3: #0e7490;
-  --aurora-4: #b45309;
+  --aurora-1: #3f3f46;
+  --aurora-2: #27272a;
+  --aurora-3: #3f6212;
+  --aurora-4: #52525b;
   --grain-opacity: 0.07;
-  --extrude: #312e81;
+  --extrude: #27272a;
 }
 
 /* `inline` makes generated utilities (bg-background, text-foreground, ...)
@@ -115,8 +115,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-2);
-  color: #05050b;
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 @layer components {
@@ -211,7 +211,7 @@ body {
 
 /* Extruded 3D display text — the hero name. A stack of hard, offset
    text-shadows builds the side wall of each letter (twelve thin layers that
-   shade smoothly from a tint of the letter's own color into deep indigo), then three soft
+   shade smoothly from a tint of the letter's own color into a deep graphite), then three soft
    shadows drop it onto the page. Offsets are in em so the depth scales with
    the font size. */
 .text-3d {

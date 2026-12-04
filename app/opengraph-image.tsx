@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             fontSize: 26,
             fontWeight: 600,
             letterSpacing: 4,
-            color: '#818cf8',
+            color: '#c6f432',
           }}
         >
           {site.role.toUpperCase()}

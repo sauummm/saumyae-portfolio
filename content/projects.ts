@@ -4,8 +4,9 @@ import type { Project } from '@/types';
  * Disclosure posture per project (see plan / types/index.ts for the
  * ContentStatus / ConfidentialLevel mechanics):
  *
- * - township-website    → status: ready,      confidential: public       (live site; source repo is private)
- * - offline-rag-chatbot   → status: ready,       confidential: sanitized    (hackathon chatbot — live platform linked)
+ * - sai-residency-website → status: ready,    confidential: public       (live site; source repo is private)
+ * - outlet-loyalty-app  → status: ready,       confidential: confidential (client pilot — no client or program name, data or screenshots)
+ * - offline-rag-chatbot   → status: ready,       confidential: sanitized    (hackathon chatbot — no event or sponsor details)
  * - ecommerce-microservices → status: ready,     confidential: public       (links pending from user)
  * - realtime-object-detection → status: ready,   confidential: public       (links pending from user)
  *
@@ -15,8 +16,8 @@ import type { Project } from '@/types';
  */
 export const projects: Project[] = [
   {
-    slug: 'township-website',
-    title: 'Real-Estate Township Website',
+    slug: 'sai-residency-website',
+    title: 'Sai Residency — Real-Estate Township Website',
     tagline:
       'A production marketing site for a Haryana plotted-township developer — designed into code and shipped live.',
     summary:
@@ -32,7 +33,7 @@ export const projects: Project[] = [
       demo: 'https://taleofkaran.com/',
     },
     overview:
-      'The client is a developer of gated, RERA- and DDJAY-approved plotted townships across Karnal and Ambala in Haryana. I built and shipped their public website — homepage, about page, a page for every township, legal/approval pages, and an enquiry form — turning the client’s design PDFs into a responsive, production site.',
+      'Sai Residency is a developer of gated, RERA- and DDJAY-approved plotted townships across Karnal and Ambala in Haryana. I built and shipped their public website — homepage, about page, a page for every township, legal/approval pages, and an enquiry form — turning the client’s design PDFs into a responsive, production site.',
     problem:
       'The client had static design mockups and a growing portfolio of townships, each with its own status, location, amenities, and approvals. They needed a site that looked exactly like the approved design, made it easy to add or update a township without touching layout code, and captured buyer enquiries — without the cost and upkeep of running a backend.',
     approach:
@@ -45,7 +46,40 @@ export const projects: Project[] = [
       'Agentic AI development loop — agent-driven implementation with human review, builds, and visual checks at every step.',
     ],
     results:
-      'Live in production, presenting every current and upcoming township with a working enquiry funnel and WhatsApp contact — and a content model the client can extend one data file at a time.',
+      'Live in production at taleofkaran.com, presenting every current and upcoming Sai Residency township with a working enquiry funnel and WhatsApp contact — and a content model the client can extend one data file at a time.',
+  },
+  {
+    slug: 'outlet-loyalty-app',
+    title: 'Outlet Loyalty & Issue-Resolution App',
+    tagline:
+      'An Android app and backend that give a retail outlet network its scores, targets, and a chatbot for raising issues.',
+    summary:
+      'A role-based Android app (Expo + React Native) on a FastAPI and PostgreSQL backend: outlet health scores and targets refreshed daily from the client’s Excel files, and a chatbot that routes each issue to the right owner with a deadline and escalation.',
+    role: 'Built the pilot end to end — backend, data loaders, chatbot, Android app, admin web view, and server deployment — directing agentic AI coding tools (Claude Code with specialised subagents) against a written technical spec, and reviewing and testing every change.',
+    stack: ['React Native (Expo)', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Agentic AI (Claude Code)', 'SQLAlchemy', 'Python', 'openpyxl', 'Caddy'],
+    status: 'ready',
+    confidential: 'confidential',
+    featured: true,
+    timeframe: 'Nov 2026 – Present · client pilot',
+    accentColor: 'blue',
+    disclosureNote:
+      'A client pilot under agreement. Architecture, role, and tech choices are discussable; the client’s name, program name, data, and app screenshots are not shown. Development used only sample or anonymised data.',
+    overview:
+      'A pilot Android app for a loyalty program serving a network of retail outlets and the field teams who serve them. Outlet owners, salesmen, merchandisers, area executives, and admins each sign in to see only the outlets mapped to them: outlet profiles, targets and achievement, a health score with its parameter breakdown, and an issue-resolution tab where a chatbot helps raise and track tickets.',
+    problem:
+      'The client’s outlet data lived in Excel workbooks — master data, daily targets, health-score sheets, and a routing matrix for who fixes what. Outlets had no single place to see how they were doing or to raise a problem and know who owned it and by when, and the business had no view of open, ageing, or overdue issues. It needed to be demonstrable within days, on pilot budget, without rebuilding the client’s scoring logic.',
+    approach:
+      'I wrote the technical design first — data model, role scoping, chatbot rules, and delivery stages — and used it as the single source of truth for agentic AI development, with separate subagents for backend, frontend, and chatbot work under my review. The FastAPI backend sends every read of outlets, scores, and tickets through one scoping layer, so a user can never see an outlet outside their mapping (forbidden resources return 404). Business rules — categories, routing, deadlines, escalation levels, health parameters and weightages — are loaded from the client’s own files, never hard-coded, and health scores are shown exactly as the client’s workbook computes them. The chatbot classifies free text by fuzzy matching against the client’s categories and known questions, falls back to an optional LLM (Claude, via the Anthropic API or Microsoft Foundry) restricted to existing categories, with personal details redacted before any call, offers only client-approved solutions, and otherwise raises a ticket routed to the mapped owner or a triage queue.',
+    architectureSteps: [
+      'Expo / React Native app (TypeScript, expo-router, TanStack Query) with API types generated from the backend’s OpenAPI schema.',
+      'FastAPI + PostgreSQL backend with one server-side scoping layer for six user roles.',
+      'Daily data refresh: Excel files validated, loaded, logged, and the refresh time shown in the app; admins upload files from the app.',
+      'Chatbot ticketing: fuzzy matching first, an optional LLM classifier second, and routing, deadlines, and escalation from the client’s matrix.',
+      'Admin dashboard and Excel report: tickets by status, owner, and section, plus ageing, overdue, and unassigned tickets.',
+      'Hosted on a Linux server behind Caddy, with the same app also served in the browser.',
+    ],
+    results:
+      'Delivered in stages as an installable Android APK plus a browser version on the pilot server, with client feedback folded in between builds. The pilot is in client review.',
   },
   {
     slug: 'offline-rag-chatbot',
@@ -61,15 +95,12 @@ export const projects: Project[] = [
     featured: true,
     timeframe: '2026 · Hackathon 2026',
     accentColor: 'emerald',
-    links: {
-      demo: 'https://scdm-accelerator.org',
-    },
     disclosureNote:
-      'Built for a clinical-data-management hackathon in 2026. Architecture, role, and tech choices are freely discussable — but sponsor-provided documents and data are confidential and will never appear in a screenshot, recording, or shared code. Any demo assets shown here use synthetic/sanitized documents only.',
+      'Built for a hackathon in 2026. Architecture, role, and tech choices are freely discussable — but sponsor-provided documents and data are confidential and will never appear in a screenshot, recording, or shared code. Any demo assets shown here use synthetic/sanitized documents only.',
     overview:
-      'A team platform built for a clinical-data-management hackathon in 2026. Within a small team, I designed and built the platform’s chatbot — a retrieval-augmented assistant that lets users query a large corpus of clinical-data-management documents entirely offline, with no data ever leaving the local environment — along with the backend that powers it. I also worked with teammates on the frontend.',
+      'A team platform built for a hackathon in 2026. Within a small team, I designed and built the platform’s chatbot — a retrieval-augmented assistant that lets users query a large corpus of domain documents entirely offline, with no data ever leaving the local environment — along with the backend that powers it. I also worked with teammates on the frontend.',
     problem:
-      'Clinical data management teams work with sensitive, often sponsor-owned documents that can’t be sent to a third-party AI API for search or summarization — yet teams still need fast, conversational access to what’s buried in those documents. The hackathon platform needed a chatbot that could answer questions grounded in a large, evolving document set without any external network calls, so sponsor data would never leave the environment it was ingested in.',
+      'Teams in regulated industries work with sensitive, often sponsor-owned documents that can’t be sent to a third-party AI API for search or summarization — yet teams still need fast, conversational access to what’s buried in those documents. The hackathon platform needed a chatbot that could answer questions grounded in a large, evolving document set without any external network calls, so sponsor data would never leave the environment it was ingested in.',
     approach:
       'I designed and built an offline RAG (Retrieval-Augmented Generation) pipeline end to end: documents are recursively read from a source directory, split into chunks, and embedded, with the resulting vectors stored in PostgreSQL via the pgvector extension. At query time, the user’s question is embedded with the same model, a similarity search retrieves the most relevant chunks from pgvector, and those chunks are passed as grounding context to a locally-hosted LLM for generation — no OpenAI/Anthropic/etc. API call at any point in the pipeline. That kept every sponsor document fully offline by construction, not by policy. To move at hackathon speed, I built both the chatbot and the platform’s website and backend with agentic AI coding tools — directing the agents on architecture and requirements, then reviewing and testing what they produced.',
     architectureSteps: [
@@ -80,7 +111,7 @@ export const projects: Project[] = [
       'Local/offline generation — feeds retrieved chunks as context to a locally-hosted LLM, with no third-party API calls at any stage.',
     ],
     results:
-      'Full outcomes are still being finalized as the hackathon’s judging is ongoing. The core value proposition is already proven, though: a fully offline architecture means the chatbot can run entirely inside a sponsor’s own environment with zero data egress — non-negotiable for a clinical-data-management audience.',
+      'Full outcomes are still being finalized as the hackathon’s judging is ongoing. The core value proposition is already proven, though: a fully offline architecture means the chatbot can run entirely inside a sponsor’s own environment with zero data egress — non-negotiable for an audience handling regulated data.',
   },
   {
     slug: 'ecommerce-microservices',

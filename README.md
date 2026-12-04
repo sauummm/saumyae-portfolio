@@ -40,7 +40,7 @@ Nothing below is a bug — each is a real gap the UI already handles honestly (p
 - [x] **Headshot photo** — real photo in place (`public/images/saumyae-headshot.jpg`).
 - [ ] **E-Commerce Microservices** — needs a real GitHub link (and demo link, if one exists).
 - [ ] **Real-Time Object Detection (YOLOv8)** — needs a real GitHub link (and a demo GIF/clip, if one exists).
-- [ ] **Offline RAG Chatbot demo assets** — needs sanitized/synthetic screenshots or a recording. **Sponsor-provided data/documents are permanently excluded — do not source demo assets from the actual SCDM Hackathon submission.**
+- [ ] **Offline RAG Chatbot demo assets** — needs sanitized/synthetic screenshots or a recording. **Sponsor-provided data/documents are permanently excluded — do not source demo assets from the actual hackathon submission.**
 - [ ] **Custom domain** — currently ships to `*.vercel.app`. `site.url` in `content/site.ts` must be updated the moment a real URL is final (it feeds `metadataBase`, OG tags, and canonical links — wrong until it matches reality).
 
 ## Deploy

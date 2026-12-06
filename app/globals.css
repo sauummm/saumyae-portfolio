@@ -14,6 +14,16 @@
  * behind it, so the page background is the aurora field (see
  * components/fx/Aurora.tsx), not a flat color. Sections are transparent.
  * ------------------------------------------------------------------ */
+/*
+ * Two layers in each theme: the page, and the glass components on it,
+ * always in the opposite tone.
+ *   light (the default): a white page with black type; components are
+ *     dark liquid glass, tinted black, with white type
+ *   dark (the toggle):   a black page with white type; components are
+ *     frosted white liquid glass, still see-through, with black type
+ * The page tokens sit on :root and .dark; the component scope below swaps
+ * them inside every .glass, .glass-chip and .glass-scope.
+ */
 :root {
   /* The intro is black in both themes. */
   --intro-ground: #000000;
@@ -21,9 +31,9 @@
 
   --background: #fafafa;
   --foreground: #0a0a0a;
-  --muted: rgba(255, 255, 255, 0.5);
+  --muted: rgba(10, 10, 10, 0.04);
   --muted-foreground: #525252;
-  --card: rgba(255, 255, 255, 0.55);
+  --card: rgba(10, 10, 10, 0.04);
   --border: rgba(13, 14, 26, 0.1);
   --ring: #0a0a0a;
   --accent: #0a0a0a;
@@ -36,25 +46,13 @@
   --palette-amber: #171717;
   --palette-rose: #525252;
 
-  /* Liquid glass. On a white page white glass has nothing to show, so it
-     is drawn by its edges: a hairline, a bright rim on top, a thickness
-     shaded in from the bottom, a glare across the top, and a soft lift. */
-  --glass-tint: rgba(255, 255, 255, 0.62);
-  --glass-tint-2: rgba(255, 255, 255, 0.2);
-  --glass-edge: rgba(10, 10, 10, 0.08);
-  --glass-rim: rgba(255, 255, 255, 1);
-  --glass-low: rgba(10, 10, 10, 0.13);
-  --glass-glare: rgba(255, 255, 255, 0.75);
-  --glass-filter: blur(16px) saturate(185%) brightness(1.06);
-  --glass-shadow: 0 1px 2px rgba(10, 10, 10, 0.06), 0 10px 24px -12px rgba(10, 10, 10, 0.16), 0 34px 70px -34px rgba(10, 10, 10, 0.32);
-  --glass-spot: rgba(255, 255, 255, 0.7);
-  /* Ink glass: the one dark pane, for the primary action. */
-  --ink-1: rgba(70, 70, 70, 0.9);
-  --ink-2: rgba(8, 8, 8, 0.94);
+  /* Ink glass, the primary action: dark on the white page. */
+  --ink-1: rgba(70, 70, 70, 0.92);
+  --ink-2: rgba(8, 8, 8, 0.95);
   --ink-rim: rgba(255, 255, 255, 0.42);
   --ink-fg: #fafafa;
 
-  /* Aurora blobs: grey enough for the glass to have something to bend. */
+  /* Grey enough for the glass to have something to bend. */
   --aurora-1: #d9d9d9;
   --aurora-2: #c9c9c9;
   --aurora-3: #e2e2e2;
@@ -80,26 +78,86 @@
   --palette-amber: #f5f5f5;
   --palette-rose: #a3a3a3;
 
-  --glass-tint: rgba(255, 255, 255, 0.11);
-  --glass-tint-2: rgba(255, 255, 255, 0.025);
-  --glass-edge: rgba(255, 255, 255, 0.12);
-  --glass-rim: rgba(255, 255, 255, 0.4);
-  --glass-low: rgba(0, 0, 0, 0.4);
-  --glass-glare: rgba(255, 255, 255, 0.14);
-  --glass-filter: blur(18px) saturate(160%) brightness(1.12);
-  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
-  --glass-spot: rgba(255, 255, 255, 0.1);
+  /* Ink glass: light on the black page. */
   --ink-1: rgba(255, 255, 255, 0.98);
   --ink-2: rgba(212, 212, 212, 0.9);
   --ink-rim: rgba(255, 255, 255, 1);
   --ink-fg: #050505;
 
-  --aurora-1: #262626;
-  --aurora-2: #1c1c1c;
-  --aurora-3: #2e2e2e;
-  --aurora-4: #3a3a3a;
+  --aurora-1: #2a2a2a;
+  --aurora-2: #1f1f1f;
+  --aurora-3: #333333;
+  --aurora-4: #404040;
   --grain-opacity: 0.07;
   --extrude: #3a3a3a;
+}
+
+/* Light theme components: dark liquid glass, tinted black, white type. */
+:root :is(.glass, .glass-chip, .glass-scope) {
+  --background: #0c0c0c;
+  --foreground: #f5f5f5;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #b8b8b8;
+  --border: rgba(255, 255, 255, 0.12);
+  --ring: #f5f5f5;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
+  --accent-2: #d4d4d4;
+  --accent-3: #8a8a8a;
+  --extrude: #3a3a3a;
+  --palette-blue: #e5e5e5;
+  --palette-emerald: #d4d4d4;
+  --palette-amber: #f5f5f5;
+  --palette-rose: #a3a3a3;
+  /* Inside a dark pane the primary action turns light. */
+  --ink-1: rgba(255, 255, 255, 0.98);
+  --ink-2: rgba(212, 212, 212, 0.9);
+  --ink-rim: rgba(255, 255, 255, 1);
+  --ink-fg: #050505;
+
+  --glass-tint: rgba(46, 46, 46, 0.84);
+  --glass-tint-2: rgba(8, 8, 8, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-rim: rgba(255, 255, 255, 0.34);
+  --glass-low: rgba(0, 0, 0, 0.6);
+  --glass-glare: rgba(255, 255, 255, 0.18);
+  --glass-filter: blur(16px) saturate(150%) brightness(0.85);
+  --glass-shadow: 0 1px 2px rgba(10, 10, 10, 0.12), 0 12px 26px -12px rgba(10, 10, 10, 0.32), 0 36px 72px -34px rgba(10, 10, 10, 0.45);
+  --glass-spot: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark theme components: frosted white liquid glass, see-through, black type. */
+.dark :is(.glass, .glass-chip, .glass-scope) {
+  --background: #f2f2f2;
+  --foreground: #0a0a0a;
+  --muted: rgba(10, 10, 10, 0.05);
+  --muted-foreground: #2e2e2e;
+  --border: rgba(10, 10, 10, 0.12);
+  --ring: #0a0a0a;
+  --accent: #0a0a0a;
+  --accent-foreground: #fafafa;
+  --accent-2: #404040;
+  --accent-3: #6b6b6b;
+  --extrude: #a3a3a3;
+  --palette-blue: #262626;
+  --palette-emerald: #404040;
+  --palette-amber: #171717;
+  --palette-rose: #525252;
+  /* Inside a light pane the primary action turns dark. */
+  --ink-1: rgba(70, 70, 70, 0.92);
+  --ink-2: rgba(8, 8, 8, 0.95);
+  --ink-rim: rgba(255, 255, 255, 0.42);
+  --ink-fg: #fafafa;
+
+  --glass-tint: rgba(255, 255, 255, 0.82);
+  --glass-tint-2: rgba(255, 255, 255, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-rim: rgba(255, 255, 255, 1);
+  --glass-low: rgba(0, 0, 0, 0.2);
+  --glass-glare: rgba(255, 255, 255, 0.85);
+  --glass-filter: blur(18px) saturate(170%) brightness(1.3);
+  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  --glass-spot: rgba(255, 255, 255, 0.5);
 }
 
 /* `inline` makes generated utilities (bg-background, text-foreground, ...)

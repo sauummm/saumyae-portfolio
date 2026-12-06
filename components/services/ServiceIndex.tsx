@@ -28,7 +28,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
       {services.map((service, i) => {
         const open = !ready || i === active;
         return (
-          <li key={service.title} className="relative">
+          <li key={service.title} className={cn('relative', ready && open && 'glass-scope')}>
             {/* A glass lens slides to whichever row is open. */}
             {ready && open && (
               <motion.span

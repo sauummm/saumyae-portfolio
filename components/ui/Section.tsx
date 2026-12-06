@@ -14,7 +14,7 @@ interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, 'id' | 'title'>
 }
 
 /**
- * A chapter of the page. Transparent by design — the fixed aurora behind
+ * A chapter of the page. Transparent by design — the blueprint sheet behind
  * the page shows through, and the glass cards inside a section are what
  * catch it. The header is a large headline typeset word by word
  * (RevealText), with an optional description under it.

@@ -6,7 +6,7 @@ import { achievements } from '@/content/certifications';
 
 export function Education() {
   return (
-    <Section id="education" title="Education & *credentials*">
+    <Section id="education" title="*Credentials*">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           {education.map((entry, index) => (

@@ -1,78 +1,82 @@
 'use client';
 
 import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { motion } from 'motion/react';
 import { Section } from '@/components/ui/Section';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { site } from '@/content/site';
 
-// No form, on purpose: a mailto link opens the visitor's own mail client
-// with a message already addressed to `site.email` — nothing to submit,
-// nothing to fail server-side.
-export function Contact() {
-  const [user, domain] = site.email.split('@');
+// The mail opens already addressed, with a subject and the two questions
+// the journey starts from. The address itself is never printed on the page.
+const brief = `mailto:${site.email}?subject=${encodeURIComponent('My blueprint')}&body=${encodeURIComponent(
+  'What we do:\n\nWhat we want:\n\n'
+)}`;
 
+// The sheet's title block, filled in for the visitor: theirs, waiting on the brief.
+const TITLE_BLOCK = [
+  { k: 'Project', v: 'Yours' },
+  { k: 'Client', v: 'You' },
+  { k: 'Status', v: 'Waiting for your brief' },
+  { k: 'Sheet', v: '1 of 1' },
+];
+
+/**
+ * The end of the journey: the blueprint behind the page has finished
+ * drawing, and the visitor's own is one click away. No form, on purpose: the
+ * click opens their mail client with the brief already started.
+ */
+export function Contact() {
   return (
     <Section
       id="contact"
-      title="Have a project *in mind?*"
-      description="Tell me what you're building — I read every message and reply personally."
+      title="Your blueprint is *a click away*"
+      description="Tell us what you do and what you want. We reply with the next step, and the first lines of your blueprint."
     >
       <Reveal y={50}>
         <div className="glass relative overflow-hidden rounded-[2.5rem] p-8 sm:p-12 lg:p-16">
-          {/* Two slow light pools behind the glass. */}
-          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-            <motion.div
-              className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
-              animate={{ x: [0, 80, 0], y: [0, 40, 0] }}
-              transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <motion.div
-              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-accent-3/25 blur-3xl"
-              animate={{ x: [0, -70, 0], y: [0, -40, 0] }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </div>
-
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="glass-chip inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground">
-              Available for new projects
+              Taking on new blueprints
             </span>
             <span className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-accent-2" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {site.location}
             </span>
           </div>
 
-          {/* The address itself is the call to action — huge, with an
-              underline that draws in on hover. */}
-          <a
-            href={`mailto:${site.email}`}
-            className="group mt-12 inline-flex max-w-full flex-wrap items-end gap-x-4 break-all text-[clamp(1.9rem,6.2vw,5.25rem)] font-semibold leading-[1] tracking-[-0.045em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span className="relative">
-              {user}
-              <span className="font-serif font-normal italic text-accent">@{domain}</span>
-              <span
-                className="absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="glass-chip mb-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 sm:h-16 sm:w-16">
-              <ArrowUpRight className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-            </span>
-          </a>
+          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:items-end">
+            {/* The one click: huge, with an underline that draws in on hover. */}
+            <a
+              href={brief}
+              className="group inline-flex max-w-full flex-wrap items-end gap-x-5 gap-y-3 text-[clamp(2.4rem,6.4vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="relative">
+                Start your blueprint
+                <span
+                  className="absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-foreground transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="glass-ink mb-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 sm:h-18 sm:w-18">
+                <ArrowUpRight className="h-7 w-7" aria-hidden="true" />
+              </span>
+            </a>
+
+            {/* A title block, as on the corner of every drawing. */}
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] border border-border text-sm">
+              {TITLE_BLOCK.map((row, i) => (
+                <div key={row.k} className={i ? 'contents [&>*]:border-t [&>*]:border-border' : 'contents'}>
+                  <dt className="border-r border-border px-4 py-2.5 text-muted-foreground">{row.k}</dt>
+                  <dd className="px-4 py-2.5 font-medium text-foreground">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-3">
             <Magnetic>
-              <LinkButton
-                href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}
-                external
-                variant="primary"
-                size="lg"
-              >
+              <LinkButton href={`https://wa.me/${site.phone.replace(/\D/g, '')}`} external variant="primary" size="lg">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 WhatsApp
               </LinkButton>

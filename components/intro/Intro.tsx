@@ -7,8 +7,8 @@ import { HeroFace } from '@/components/hero/HeroFace';
 import { iconImages, rasterize } from './rasterize';
 
 /**
- * The black glass intro on the home page. It is the hero's own first screen
- * (HeroFace) drawn white on black: the name in 3D, its side walls turning
+ * The blueprint glass intro on the home page. It is the hero's own first
+ * screen (HeroFace) drawn white on a blueprint-blue sheet: the name in 3D, its side walls turning
  * away from the pointer as if the pointer were the light, the two lines of
  * description, and the stages of both lifecycles drifting behind. One click,
  * tap, Enter or Space and the pane cracks from that point and shatters; the
@@ -30,10 +30,19 @@ let enteredThisLoad = false;
 
 type Ctx = CanvasRenderingContext2D;
 
-/** The pane itself: black glass with one wide band of sheen and a brighter rim along the top. */
+/** The pane itself: a sheet of blueprint glass, its grid, one wide band of sheen and a brighter rim along the top. */
 function paintGround(ctx: Ctx, w: number, h: number) {
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = '#0b2b62';
   ctx.fillRect(0, 0, w, h);
+  // The same grid as the paper underneath: a fine one every 24px, a major one every 120px.
+  for (const [step, alpha] of [
+    [24, 0.07],
+    [120, 0.14],
+  ]) {
+    ctx.fillStyle = `rgba(225,237,255,${alpha})`;
+    for (let x = step - 1; x < w; x += step) ctx.fillRect(x, 0, 1, h);
+    for (let y = step - 1; y < h; y += step) ctx.fillRect(0, y, w, 1);
+  }
   const sheen = ctx.createLinearGradient(0, 0, w, h);
   sheen.addColorStop(0, 'rgba(255,255,255,0)');
   sheen.addColorStop(0.32, 'rgba(255,255,255,0.055)');
@@ -49,13 +58,14 @@ function paintGround(ctx: Ctx, w: number, h: number) {
   ctx.fillRect(0, 0, w, 3);
 }
 
-/** The name's side wall, lit from (lx, ly): twelve thin layers stepping away from the light, white into grey. */
+/** The title's side wall, lit from (lx, ly): twelve thin layers stepping away from the light, blue-white into deep blue. */
 function extrusion(lx: number, ly: number) {
   const layers: string[] = [];
   for (let i = 1; i <= 12; i++) {
     const t = i / 12;
-    const g = Math.round(225 - 170 * t);
-    layers.push(`${(-lx * 0.055 * t).toFixed(4)}em ${(-ly * 0.055 * t).toFixed(4)}em 0 rgb(${g},${g},${g})`);
+    const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
+    const c = `rgb(${mix(214, 14)},${mix(229, 44)},${mix(252, 104)})`;
+    layers.push(`${(-lx * 0.055 * t).toFixed(4)}em ${(-ly * 0.055 * t).toFixed(4)}em 0 ${c}`);
   }
   return layers.join(', ');
 }
@@ -294,7 +304,7 @@ export function IntroGate({ children }: { children: ReactNode }) {
           id="intro"
           data-leaving={leaving}
           // The intro is the hero's screen in the other colours: the tokens flip here.
-          className="fixed inset-0 z-[100] bg-[var(--intro-ground)] [--background:#000000] [--border:rgba(255,255,255,0.14)] [--foreground:#f5f5f5] [--muted-foreground:#a3a3a3] [--ring:#f5f5f5] [--glass-tint:rgba(255,255,255,0.13)] [--glass-tint-2:rgba(255,255,255,0.035)] [--glass-edge:rgba(255,255,255,0.14)] [--glass-rim:rgba(255,255,255,0.45)] [--glass-low:rgba(0,0,0,0.5)] data-[leaving=true]:bg-transparent"
+          className="fixed inset-0 z-[100] bg-[var(--intro-ground)] [--background:#0b2b62] [--border:rgba(220,235,255,0.16)] [--foreground:#eef4ff] [--muted-foreground:#a9bfe3] [--ring:#eef4ff] [--glass-tint:rgba(255,255,255,0.13)] [--glass-tint-2:rgba(255,255,255,0.035)] [--glass-edge:rgba(255,255,255,0.14)] [--glass-rim:rgba(255,255,255,0.45)] [--glass-low:rgba(0,0,0,0.5)] data-[leaving=true]:bg-transparent"
         >
           <canvas ref={stillRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
           <button
@@ -302,7 +312,7 @@ export function IntroGate({ children }: { children: ReactNode }) {
             type="button"
             // A pointer breaks the glass where it lands; a key breaks it in the middle.
             onClick={(e) => (e.detail ? enter(e.clientX, e.clientY) : enter(window.innerWidth / 2, window.innerHeight / 2))}
-            aria-label={`${site.name}, software engineer and AI engineer. Enter the site`}
+            aria-label={`${site.name}. Tell us what you do and what you want. Enter the site`}
             className="absolute inset-0 block h-full w-full cursor-pointer focus-visible:outline-none"
           />
           <div ref={faceRef} className={leaving ? 'invisible' : undefined}>

@@ -1,6 +1,6 @@
-/* Hallmark · redesign: polish · built: the project · genre: editorial · theme: brand (black and white) · signature: the 3D name */
+/* Hallmark · redesign: polish · built: the project · genre: editorial · theme: brand (The Blueprint: paper and cobalt) · signature: the blueprint that draws itself as the page scrolls */
 /* critique: the name carries the page; the risk was glass, glow and gradient used as decoration, so cards, icon tiles and accent words were cut back to the few that mean something */
-/* waive 2b: "Joshi." keeps its grey letter ramp as the one signature · waive 29: glass panels are the site's chosen material · waive 48: the .dark block is the dark theme's token block */
+/* waive 29: glass panels are the site's chosen material · waive 48: the .dark block is the dark theme's token block */
 @import "tailwindcss";
 
 /* Tailwind v4 has no `darkMode` config option — this redefines the `dark:`
@@ -11,152 +11,157 @@
 
 /* ------------------------------------------------------------------ *
  * Tokens. Glass only reads as glass when something colorful moves
- * behind it, so the page background is the aurora field (see
- * components/fx/Aurora.tsx), not a flat color. Sections are transparent.
+ * behind it, so the page background is the blueprint sheet (see
+ * components/fx/BlueprintBackdrop.tsx), not a flat color. Sections are transparent.
  * ------------------------------------------------------------------ */
 /*
- * Two layers in each theme: the page, and the glass components on it,
- * always in the opposite tone.
- *   light (the default): a white page with black type; components are
- *     dark liquid glass, tinted black, with white type
- *   dark (the toggle):   a black page with white type; components are
- *     frosted white liquid glass, still see-through, with black type
- * The page tokens sit on :root and .dark; the component scope below swaps
- * them inside every .glass, .glass-chip and .glass-scope.
+ * The Blueprint. Two layers in each theme, always in opposite tones:
+ *   light (the default): blueprint paper, a pale blue-white sheet with navy
+ *     ink and a faint blue grid; the components are deep blueprint-blue
+ *     liquid glass with white type
+ *   dark (the toggle): the classic blueprint, a deep cobalt sheet with
+ *     white ink and a white grid; the components are frosted white liquid
+ *     glass, still see-through, with navy type
+ * Page tokens sit on :root and .dark; the component scope below swaps them
+ * inside every .glass, .glass-chip and .glass-scope. --bp-* is the drawing
+ * ink and the grid of the sheet behind everything.
  */
 :root {
-  /* The intro is black in both themes. */
-  --intro-ground: #000000;
-  --intro-muted: #a3a3a3;
+  /* The intro is the blueprint sheet itself, in both themes. */
+  --intro-ground: #0b2b62;
+  --intro-muted: #a9bfe3;
 
-  --background: #fafafa;
-  --foreground: #0a0a0a;
-  --muted: rgba(10, 10, 10, 0.04);
-  --muted-foreground: #525252;
-  --card: rgba(10, 10, 10, 0.04);
-  --border: rgba(13, 14, 26, 0.1);
-  --ring: #0a0a0a;
-  --accent: #0a0a0a;
-  --accent-foreground: #fafafa;
-  --accent-2: #404040;
-  --accent-3: #a3a3a3;
+  --background: #f3f7fd;
+  --foreground: #0b1e3f;
+  --muted: rgba(11, 30, 63, 0.04);
+  --muted-foreground: #475a7c;
+  --card: rgba(11, 30, 63, 0.04);
+  --border: rgba(20, 60, 130, 0.14);
+  --ring: #123a7a;
+  --accent: #123a7a;
+  --accent-foreground: #f3f7fd;
+  --accent-2: #2a5bb0;
+  --accent-3: #8aa6d6;
   --gradient-brand: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
-  --palette-blue: #262626;
-  --palette-emerald: #404040;
-  --palette-amber: #171717;
-  --palette-rose: #525252;
+  --palette-blue: #123a7a;
+  --palette-emerald: #2a5bb0;
+  --palette-amber: #0b2b62;
+  --palette-rose: #4a6fae;
 
-  /* Ink glass, the primary action: dark on the white page. */
-  --ink-1: rgba(70, 70, 70, 0.92);
-  --ink-2: rgba(8, 8, 8, 0.95);
-  --ink-rim: rgba(255, 255, 255, 0.42);
-  --ink-fg: #fafafa;
+  --bp-ink: rgba(26, 78, 168, 0.4);
+  --bp-ink-soft: rgba(26, 78, 168, 0.3);
+  --bp-grid: rgba(26, 78, 168, 0.07);
+  --bp-grid-major: rgba(26, 78, 168, 0.13);
 
-  /* Grey enough for the glass to have something to bend. */
-  --aurora-1: #d9d9d9;
-  --aurora-2: #c9c9c9;
-  --aurora-3: #e2e2e2;
-  --aurora-4: #b3b3b3;
-  --grain-opacity: 0.09;
-  --extrude: #a3a3a3;
+  /* Ink glass, the primary action: deep blue on the paper. */
+  --ink-1: rgba(42, 91, 176, 0.92);
+  --ink-2: rgba(9, 34, 82, 0.95);
+  --ink-rim: rgba(255, 255, 255, 0.45);
+  --ink-fg: #f3f7fd;
+
+  --grain-opacity: 0.06;
+  --extrude: #8aa6d6;
 }
 
 .dark {
-  --background: #050505;
-  --foreground: #f5f5f5;
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #a3a3a3;
-  --card: rgba(255, 255, 255, 0.05);
-  --border: rgba(255, 255, 255, 0.1);
-  --ring: #f5f5f5;
-  --accent: #f5f5f5;
-  --accent-foreground: #050505;
-  --accent-2: #d4d4d4;
-  --accent-3: #737373;
-  --palette-blue: #e5e5e5;
-  --palette-emerald: #d4d4d4;
-  --palette-amber: #f5f5f5;
-  --palette-rose: #a3a3a3;
+  --background: #0b2b62;
+  --foreground: #eef4ff;
+  --muted: rgba(238, 244, 255, 0.06);
+  --muted-foreground: #a9bfe3;
+  --card: rgba(238, 244, 255, 0.05);
+  --border: rgba(220, 235, 255, 0.16);
+  --ring: #eef4ff;
+  --accent: #eef4ff;
+  --accent-foreground: #0b2b62;
+  --accent-2: #c9dbf7;
+  --accent-3: #7f9fd3;
+  --palette-blue: #eef4ff;
+  --palette-emerald: #c9dbf7;
+  --palette-amber: #ffffff;
+  --palette-rose: #a9bfe3;
 
-  /* Ink glass: light on the black page. */
+  --bp-ink: rgba(225, 237, 255, 0.45);
+  --bp-ink-soft: rgba(225, 237, 255, 0.32);
+  --bp-grid: rgba(225, 237, 255, 0.07);
+  --bp-grid-major: rgba(225, 237, 255, 0.14);
+
+  /* Ink glass: white on the blue sheet. */
   --ink-1: rgba(255, 255, 255, 0.98);
-  --ink-2: rgba(212, 212, 212, 0.9);
+  --ink-2: rgba(214, 228, 250, 0.92);
   --ink-rim: rgba(255, 255, 255, 1);
-  --ink-fg: #050505;
+  --ink-fg: #0b2b62;
 
-  --aurora-1: #2a2a2a;
-  --aurora-2: #1f1f1f;
-  --aurora-3: #333333;
-  --aurora-4: #404040;
-  --grain-opacity: 0.07;
-  --extrude: #3a3a3a;
+  --grain-opacity: 0.05;
+  --extrude: #06204d;
 }
 
-/* Light theme components: dark liquid glass, tinted black, white type. */
+/* Light theme components: deep blueprint-blue liquid glass, white type. */
 :root :is(.glass, .glass-chip, .glass-scope) {
-  --background: #0c0c0c;
-  --foreground: #f5f5f5;
+  --background: #0b2552;
+  --foreground: #f3f7fd;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #b8b8b8;
-  --border: rgba(255, 255, 255, 0.12);
-  --ring: #f5f5f5;
-  --accent: #f5f5f5;
-  --accent-foreground: #0a0a0a;
-  --accent-2: #d4d4d4;
-  --accent-3: #8a8a8a;
-  --extrude: #3a3a3a;
-  --palette-blue: #e5e5e5;
-  --palette-emerald: #d4d4d4;
-  --palette-amber: #f5f5f5;
-  --palette-rose: #a3a3a3;
-  /* Inside a dark pane the primary action turns light. */
+  --muted-foreground: #b7c9e8;
+  --border: rgba(220, 235, 255, 0.16);
+  --ring: #f3f7fd;
+  --accent: #f3f7fd;
+  --accent-foreground: #0b2b62;
+  --accent-2: #c9dbf7;
+  --accent-3: #86a5d8;
+  --extrude: #06204d;
+  --palette-blue: #eef4ff;
+  --palette-emerald: #c9dbf7;
+  --palette-amber: #ffffff;
+  --palette-rose: #a9bfe3;
+  --bp-ink: rgba(225, 237, 255, 0.6);
+  /* Inside a blue pane the primary action turns white. */
   --ink-1: rgba(255, 255, 255, 0.98);
-  --ink-2: rgba(212, 212, 212, 0.9);
+  --ink-2: rgba(214, 228, 250, 0.92);
   --ink-rim: rgba(255, 255, 255, 1);
-  --ink-fg: #050505;
+  --ink-fg: #0b2b62;
 
-  --glass-tint: rgba(46, 46, 46, 0.84);
-  --glass-tint-2: rgba(8, 8, 8, 0.72);
-  --glass-edge: rgba(255, 255, 255, 0.1);
-  --glass-rim: rgba(255, 255, 255, 0.34);
-  --glass-low: rgba(0, 0, 0, 0.6);
-  --glass-glare: rgba(255, 255, 255, 0.18);
-  --glass-filter: blur(16px) saturate(150%) brightness(0.85);
-  --glass-shadow: 0 1px 2px rgba(10, 10, 10, 0.12), 0 12px 26px -12px rgba(10, 10, 10, 0.32), 0 36px 72px -34px rgba(10, 10, 10, 0.45);
-  --glass-spot: rgba(255, 255, 255, 0.1);
+  --glass-tint: rgba(36, 86, 172, 0.86);
+  --glass-tint-2: rgba(9, 36, 88, 0.76);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-rim: rgba(255, 255, 255, 0.38);
+  --glass-low: rgba(2, 14, 40, 0.6);
+  --glass-glare: rgba(255, 255, 255, 0.2);
+  --glass-filter: blur(16px) saturate(150%) brightness(0.9);
+  --glass-shadow: 0 1px 2px rgba(11, 30, 63, 0.12), 0 12px 26px -12px rgba(11, 30, 63, 0.32), 0 36px 72px -34px rgba(11, 30, 63, 0.45);
+  --glass-spot: rgba(255, 255, 255, 0.12);
 }
 
-/* Dark theme components: frosted white liquid glass, see-through, black type. */
+/* Dark theme components: frosted white liquid glass, see-through, navy type. */
 .dark :is(.glass, .glass-chip, .glass-scope) {
-  --background: #f2f2f2;
-  --foreground: #0a0a0a;
-  --muted: rgba(10, 10, 10, 0.05);
-  --muted-foreground: #2e2e2e;
-  --border: rgba(10, 10, 10, 0.12);
-  --ring: #0a0a0a;
-  --accent: #0a0a0a;
-  --accent-foreground: #fafafa;
-  --accent-2: #404040;
-  --accent-3: #6b6b6b;
-  --extrude: #a3a3a3;
-  --palette-blue: #262626;
-  --palette-emerald: #404040;
-  --palette-amber: #171717;
-  --palette-rose: #525252;
-  /* Inside a light pane the primary action turns dark. */
-  --ink-1: rgba(70, 70, 70, 0.92);
-  --ink-2: rgba(8, 8, 8, 0.95);
-  --ink-rim: rgba(255, 255, 255, 0.42);
-  --ink-fg: #fafafa;
+  --background: #eef4ff;
+  --foreground: #0b1e3f;
+  --muted: rgba(11, 30, 63, 0.05);
+  --muted-foreground: #2c3f63;
+  --border: rgba(11, 30, 63, 0.14);
+  --ring: #0b1e3f;
+  --accent: #123a7a;
+  --accent-foreground: #f3f7fd;
+  --accent-2: #2a5bb0;
+  --accent-3: #4a6fae;
+  --extrude: #8aa6d6;
+  --palette-blue: #123a7a;
+  --palette-emerald: #2a5bb0;
+  --palette-amber: #0b2b62;
+  --palette-rose: #4a6fae;
+  --bp-ink: rgba(26, 78, 168, 0.55);
+  /* Inside a white pane the primary action turns blue. */
+  --ink-1: rgba(42, 91, 176, 0.92);
+  --ink-2: rgba(9, 34, 82, 0.95);
+  --ink-rim: rgba(255, 255, 255, 0.45);
+  --ink-fg: #f3f7fd;
 
-  --glass-tint: rgba(255, 255, 255, 0.82);
-  --glass-tint-2: rgba(255, 255, 255, 0.6);
-  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-tint: rgba(255, 255, 255, 0.84);
+  --glass-tint-2: rgba(240, 246, 255, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.45);
   --glass-rim: rgba(255, 255, 255, 1);
-  --glass-low: rgba(0, 0, 0, 0.2);
+  --glass-low: rgba(6, 32, 77, 0.22);
   --glass-glare: rgba(255, 255, 255, 0.85);
-  --glass-filter: blur(18px) saturate(170%) brightness(1.3);
-  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  --glass-filter: blur(18px) saturate(160%) brightness(1.3);
+  --glass-shadow: 0 1px 1px rgba(2, 14, 40, 0.3), 0 30px 70px -30px rgba(2, 14, 40, 0.8);
   --glass-spot: rgba(255, 255, 255, 0.5);
 }
 
@@ -353,25 +358,30 @@ html {
   -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 22%, transparent);
 }
 
-/* --------------------------- Aurora field --------------------------- */
-@keyframes aurora-drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(12vw, 8vh, 0) scale(1.15); }
-  66% { transform: translate3d(-6vw, 14vh, 0) scale(0.9); }
+/* ---------------------------- Blueprint ----------------------------- */
+/* components/fx/BlueprintBackdrop.tsx: the sheet, a fine and a major grid,
+   and a drawing whose lines draw in across their window of the scroll.
+   --p is the scroll progress; --s and --e are a line's window. */
+.bp-sheet {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
 }
-@keyframes aurora-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
-  50% { transform: translate3d(-14vw, -10vh, 0) scale(0.85); }
+.bp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--s)) / (var(--e) - var(--s)), 1));
 }
-@keyframes aurora-drift-c {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(10vw, -12vh, 0) rotate(40deg); }
+.bp-fade {
+  opacity: clamp(0, (var(--p) - var(--s)) / (var(--e) - var(--s)), 1);
 }
-
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
+/* Shown only inside its window: the title block's status line. */
+.bp-window {
+  opacity: calc(clamp(0, (var(--p) - var(--s)) * 40, 1) * clamp(0, (var(--e) - var(--p)) * 40, 1));
 }
 
 .grain {
@@ -404,15 +414,6 @@ html:has(#intro) body {
   animation: lc-float var(--lc-d, 6s) ease-in-out var(--lc-delay, 0s) infinite;
 }
 
-/* Feathers the About-section headshot's rectangular edges so its own flat
-   studio backdrop dissolves into the glass frame around it. Two linear
-   fades (one per axis) combined via `intersect` soften all four edges. */
-.headshot-fade {
-  mask-image:
-    linear-gradient(to right, transparent, black 22%, black 78%, transparent),
-    linear-gradient(to bottom, transparent, black 10%, black 80%, transparent);
-  mask-composite: intersect;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

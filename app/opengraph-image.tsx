@@ -7,7 +7,7 @@ export const contentType = 'image/png';
 export const alt = `${site.name} — ${site.role}`;
 
 // Deliberately plain: no external font fetch, no network, so it can never
-// fail the build. Colors are literal hex from the dark design-token palette
+// fail the build. Colors are literal hex from the blueprint palette
 // (globals.css) since Satori resolves neither CSS variables nor Tailwind.
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -19,9 +19,9 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0a0a0c',
+          backgroundColor: '#0b2b62',
           padding: '80px',
-          color: '#edeef1',
+          color: '#eef4ff',
         }}
       >
         <div
@@ -29,11 +29,10 @@ export default function OpengraphImage() {
             display: 'flex',
             fontSize: 26,
             fontWeight: 600,
-            letterSpacing: 4,
-            color: '#f5f5f5',
+            color: '#eef4ff',
           }}
         >
-          {site.role.toUpperCase()}
+          {site.role}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -43,7 +42,7 @@ export default function OpengraphImage() {
               fontSize: 72,
               fontWeight: 700,
               lineHeight: 1.1,
-              color: '#edeef1',
+              color: '#eef4ff',
             }}
           >
             {site.name}
@@ -54,7 +53,7 @@ export default function OpengraphImage() {
               marginTop: 24,
               fontSize: 30,
               lineHeight: 1.35,
-              color: '#9a9fa8',
+              color: '#a9bfe3',
               maxWidth: 860,
             }}
           >
@@ -69,10 +68,10 @@ export default function OpengraphImage() {
               width: 48,
               height: 8,
               borderRadius: 4,
-              backgroundColor: '#f5f5f5',
+              backgroundColor: '#eef4ff',
             }}
           />
-          <div style={{ display: 'flex', marginLeft: 16, fontSize: 28, color: '#5b6270' }}>
+          <div style={{ display: 'flex', marginLeft: 16, fontSize: 28, color: '#7f9fd3' }}>
             {site.location}
           </div>
         </div>

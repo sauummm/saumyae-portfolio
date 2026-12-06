@@ -16,7 +16,7 @@ export function generateStaticParams() {
 
 // params is a Promise in Next 16 — await it, same lookup as the page.
 // Deliberately plain: no external font fetch, no network, so it can never fail
-// the build. Colors are literal hex from the dark design-token palette
+// the build. Colors are literal hex from the blueprint palette
 // (globals.css) since Satori resolves neither CSS variables nor Tailwind.
 export default async function OpengraphImage({
   params,
@@ -37,9 +37,9 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0a0a0c',
+          backgroundColor: '#0b2b62',
           padding: '80px',
-          color: '#edeef1',
+          color: '#eef4ff',
         }}
       >
         <div
@@ -47,11 +47,10 @@ export default async function OpengraphImage({
             display: 'flex',
             fontSize: 26,
             fontWeight: 600,
-            letterSpacing: 4,
-            color: '#f5f5f5',
+            color: '#eef4ff',
           }}
         >
-          CASE STUDY
+          Case study
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -61,7 +60,7 @@ export default async function OpengraphImage({
               fontSize: 66,
               fontWeight: 700,
               lineHeight: 1.1,
-              color: '#edeef1',
+              color: '#eef4ff',
             }}
           >
             {title}
@@ -72,7 +71,7 @@ export default async function OpengraphImage({
               marginTop: 24,
               fontSize: 30,
               lineHeight: 1.35,
-              color: '#9a9fa8',
+              color: '#a9bfe3',
             }}
           >
             {tagline}
@@ -86,7 +85,7 @@ export default async function OpengraphImage({
               width: 48,
               height: 8,
               borderRadius: 4,
-              backgroundColor: '#f5f5f5',
+              backgroundColor: '#eef4ff',
             }}
           />
           <div
@@ -95,12 +94,12 @@ export default async function OpengraphImage({
               marginLeft: 16,
               fontSize: 30,
               fontWeight: 600,
-              color: '#edeef1',
+              color: '#eef4ff',
             }}
           >
             {site.name}
           </div>
-          <div style={{ display: 'flex', marginLeft: 14, fontSize: 28, color: '#5b6270' }}>
+          <div style={{ display: 'flex', marginLeft: 14, fontSize: 28, color: '#7f9fd3' }}>
             {site.role}
           </div>
         </div>

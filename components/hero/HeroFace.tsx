@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowRight, FileText, Mail } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Button, LinkButton } from '@/components/ui/Button';
+import { LinkButton } from '@/components/ui/Button';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { LifecycleField } from '@/components/hero/LifecycleField';
 import { LocalClock } from '@/components/hero/LocalClock';
@@ -10,13 +10,13 @@ import { useIntroReady } from '@/components/intro/Intro';
 import { cn } from '@/lib/utils';
 import { site } from '@/content/site';
 
-const ROLE = 'Software engineer and AI engineer in Hyderabad';
+const ROLE = 'Tell us what you do and what you want.';
 
-// The line that ties the two stacks together, then one line for each.
+// The promise, the two stacks it covers, and how the page shows it.
 const LINES = [
-  'I work across every layer of both stacks: the software one and the agentic one.',
-  'I take software from plan to production: .NET and Spring Boot APIs, Angular and React frontends, SQL Server, Azure.',
-  'Then I build the AI that runs on it: agents with context, tools and evaluation, offline RAG pipelines, real-time vision.',
+  'We turn your business, or the idea of one, into a blueprint you can see.',
+  'Then we build it, every layer: the software stack and the agentic AI on top of it.',
+  'Scroll on, and the blueprint behind this page draws itself as the journey goes.',
 ];
 
 interface HeroFaceProps {
@@ -72,37 +72,17 @@ export function HeroFace({ mode, onPress }: HeroFaceProps) {
           transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
         >
           <Magnetic>
-            <LinkButton href="#projects" size="lg" tabIndex={intro ? -1 : undefined}>
-              View the work
+            <LinkButton href="#contact" size="lg" tabIndex={intro ? -1 : undefined}>
+              Start your blueprint
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </LinkButton>
           </Magnetic>
           <Magnetic>
-            <LinkButton href="#contact" variant="outline" size="lg" tabIndex={intro ? -1 : undefined}>
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              Get in touch
+            <LinkButton href="#journey" variant="outline" size="lg" tabIndex={intro ? -1 : undefined}>
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              See how it works
             </LinkButton>
           </Magnetic>
-          {/* Honesty rule: no src yet means no dead download link. */}
-          {site.resume.status === 'ready' && site.resume.src ? (
-            <LinkButton href={site.resume.src} external variant="ghost" size="lg" tabIndex={intro ? -1 : undefined}>
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              Résumé
-            </LinkButton>
-          ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              size="lg"
-              className="hidden sm:inline-flex"
-              disabled
-              aria-disabled="true"
-              title={site.resume.note ?? 'Résumé coming soon'}
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              Résumé
-            </Button>
-          )}
         </motion.div>
       </div>
 
@@ -116,7 +96,7 @@ export function HeroFace({ mode, onPress }: HeroFaceProps) {
         transition={{ duration: 0.7, delay: 0.5 }}
       >
         <span className="glass-chip inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground">
-          Available for new projects
+          Taking on new blueprints
         </span>
         <span>
           Hyderabad, <LocalClock />

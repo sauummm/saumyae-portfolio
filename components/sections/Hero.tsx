@@ -29,14 +29,14 @@ const phrases = [
  */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pb-16">
+    <section id="brief" className="relative overflow-hidden pb-16">
       {/* The first screen: the same face the black glass shows, in the other colours. */}
       <div className="relative h-dvh min-h-[36rem]">
         <HeroFace mode="hero" />
       </div>
 
       <Container className="relative max-w-7xl">
-        {/* Below the first screen: what I build, then the record, set as type. */}
+        {/* Below the first screen: what we build, then the record, set as type. */}
         <motion.div
           className="glass mt-16 grid grid-cols-1 gap-12 rounded-[2rem] p-7 sm:p-10 lg:grid-cols-12 lg:gap-8"
           initial={{ opacity: 0, y: 30 }}
@@ -46,7 +46,7 @@ export function Hero() {
         >
           <div className="lg:col-span-4">
             <p className="text-lg text-muted-foreground" aria-hidden="true">
-              I build
+              We build
             </p>
             <p className="mt-1 font-serif text-[clamp(1.9rem,3vw,2.75rem)] italic leading-tight [perspective:600px]">
               <RoleCycler phrases={phrases} />
@@ -67,8 +67,8 @@ export function Hero() {
         </motion.div>
 
         <motion.a
-          href="#about"
-          aria-label="Scroll to my story"
+          href="#journey"
+          aria-label="Scroll to how it works"
           className="group mt-12 inline-flex text-muted-foreground transition-colors hover:text-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -10,7 +10,7 @@ import { site } from '@/content/site';
 import { useIntroReady } from '@/components/intro/Intro';
 
 const NAV_ITEMS = [
-  { href: '#about', label: 'Story' },
+  { href: '#journey', label: 'Journey' },
   { href: '#skills', label: 'Services' },
   { href: '#projects', label: 'Work' },
   { href: '#experience', label: 'Track Record' },

@@ -6,7 +6,8 @@ import { Providers } from './providers';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Aurora } from '@/components/fx/Aurora';
+import { BlueprintBackdrop } from '@/components/fx/BlueprintBackdrop';
+import { JourneyRail } from '@/components/fx/JourneyRail';
 import { PointerTracker } from '@/components/fx/PointerTracker';
 import { ScrollProgress } from '@/components/fx/ScrollProgress';
 import { site } from '@/content/site';
@@ -38,7 +39,7 @@ const title = `${site.name} — ${site.role}`;
 // "only light" also keeps browsers from darkening it on their own.
 export const viewport: Viewport = {
   colorScheme: 'only light',
-  themeColor: '#fafafa',
+  themeColor: '#f3f7fd',
 };
 
 export const metadata: Metadata = {
@@ -49,9 +50,10 @@ export const metadata: Metadata = {
   },
   description: site.tagline,
   keywords: [
-    'Saumyae Joshi',
-    'full-stack developer',
-    'software engineer',
+    'The Blueprint',
+    'software studio',
+    'agentic AI',
+    'full-stack development',
     'React',
     'Next.js',
     'ASP.NET Core',
@@ -106,7 +108,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </noscript>
         <Providers>
           <IntroGate>
-            <Aurora />
+            <BlueprintBackdrop />
+            <JourneyRail />
             <PointerTracker />
             <ScrollProgress />
             <SkipLink />

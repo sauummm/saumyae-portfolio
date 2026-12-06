@@ -10,8 +10,8 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      title="What I can *build* for you"
-      description="End-to-end delivery across the stack — from the data layer to the UI, with AI integration when the problem calls for it."
+      title="What we can *build* for you"
+      description="End-to-end delivery across the stack, from the data layer to the UI, with AI wherever the problem calls for it."
     >
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal y={40} className="lg:col-span-7">
@@ -27,7 +27,7 @@ export function Skills() {
       <div className="mt-28">
         <RevealText
           as="h3"
-          text="The toolbox"
+          text="What we know"
           className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-foreground"
         />
         {/* Set as a list, not a wall of cards: the category on the left, what's in it on the right. */}

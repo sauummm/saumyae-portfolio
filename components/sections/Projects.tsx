@@ -17,8 +17,8 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      title="Selected *work*"
-      description="A mix of enterprise, full-stack, and applied-AI work — some public, some sanitized or kept generic where the work isn't mine to show."
+      title="Blueprints we’ve *built*"
+      description="Enterprise, full-stack and applied-AI work. Some of it public, some kept general where the work is the client's to show."
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {orderedProjects.map((project, index) => (

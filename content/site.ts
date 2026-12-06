@@ -11,28 +11,29 @@ import type { SiteConfig } from '@/types';
  */
 const phone = '+91-9599588492';
 
+/**
+ * The studio's public face. The site is "The Blueprint": you tell us what
+ * you do and what you want, we draw the blueprint and build it. No personal
+ * name is shown anywhere, so no link here carries one (the GitHub and
+ * LinkedIn profiles are left out on purpose). The email is only ever used
+ * as a mailto target, never printed on the page.
+ */
 export const site: SiteConfig = {
-  name: 'Saumyae Joshi',
-  role: 'Full-Stack Software Engineer',
+  name: 'The Blueprint',
+  role: 'Software and agentic AI, drawn then built',
   tagline:
-    'I build production software end to end — enterprise .NET APIs, Angular/React frontends, and the GenAI systems (RAG pipelines, embeddings, vector search, local LLM integration) in between when the problem calls for it.',
+    'Tell us what you do and what you want. We turn it into a blueprint, then build it: production software end to end, and the agentic AI on top of it.',
   location: 'Hyderabad, India',
   email: 'saumyae12@icloud.com',
   phone,
   url: 'https://saumyae-portfolio.vercel.app',
   social: [
-    { label: 'GitHub', href: 'https://github.com/sauummm', icon: 'github' },
-    {
-      label: 'LinkedIn',
-      href: 'https://linkedin.com/in/saumyae-joshi-774914268',
-      icon: 'linkedin',
-    },
-    { label: 'Email', href: 'mailto:saumyae12@icloud.com', icon: 'mail' },
+    { label: 'Email', href: 'mailto:saumyae12@icloud.com?subject=My%20blueprint', icon: 'mail' },
     { label: 'WhatsApp', href: `https://wa.me/${phone.replace(/\D/g, '')}`, icon: 'whatsapp' },
     { label: 'Call', href: `tel:${phone}`, icon: 'phone' },
   ],
   resume: {
-    alt: 'Saumyae Joshi — Résumé (PDF)',
+    alt: 'Résumé (PDF)',
     status: 'placeholder',
     note: 'PDF version coming soon',
   },

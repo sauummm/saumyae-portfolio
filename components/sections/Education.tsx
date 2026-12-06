@@ -1,4 +1,3 @@
-import { GraduationCap, Award } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/motion/Reveal';
@@ -14,13 +13,12 @@ export function Education() {
             <Reveal key={entry.institution} delay={index * 0.08}>
               <Card>
                 <div className="flex items-start gap-4">
-                  <span className="glass-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><GraduationCap className="h-5 w-5 text-accent" aria-hidden="true" /></span>
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight text-foreground">{entry.degree}</h3>
                     <p className="font-serif text-lg italic text-muted-foreground">{entry.institution}</p>
                     <p className="mt-2 text-sm text-muted-foreground">
                       {entry.startDate} – {entry.endDate}
-                      {entry.gpa && ` · GPA ${entry.gpa}`}
+                      {entry.gpa && `, GPA ${entry.gpa}`}
                     </p>
                   </div>
                 </div>
@@ -34,7 +32,6 @@ export function Education() {
             <Reveal key={item.title} delay={index * 0.08}>
               <Card>
                 <div className="flex items-start gap-4">
-                  <span className="glass-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><Award className="h-5 w-5 text-accent-2" aria-hidden="true" /></span>
                   <div>
                     {item.url ? (
                       <a

@@ -27,7 +27,7 @@ export const projects: Project[] = [
     status: 'ready',
     confidential: 'public',
     featured: true,
-    timeframe: 'Oct 2026 · live',
+    timeframe: 'Oct 2026, live',
     accentColor: 'amber',
     links: {
       demo: 'https://taleofkaran.com/',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     status: 'ready',
     confidential: 'confidential',
     featured: true,
-    timeframe: 'Nov 2026 – Present · client pilot',
+    timeframe: 'Nov 2026 – Present, client pilot',
     accentColor: 'blue',
     disclosureNote:
       'A client pilot under agreement. Architecture, role, and tech choices are discussable; the client’s name, program name, data, and app screenshots are not shown. Development used only sample or anonymised data.',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     status: 'ready',
     confidential: 'sanitized',
     featured: true,
-    timeframe: '2026 · Hackathon 2026',
+    timeframe: '2026 hackathon',
     accentColor: 'emerald',
     disclosureNote:
       'Built for a hackathon in 2026. Architecture, role, and tech choices are freely discussable — but sponsor-provided documents and data are confidential and will never appear in a screenshot, recording, or shared code. Any demo assets shown here use synthetic/sanitized documents only.',

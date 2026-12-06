@@ -24,7 +24,7 @@ export function RoleCycler({ phrases, interval = 2600 }: { phrases: string[]; in
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={phrases[index]}
-            className="absolute inset-x-0 top-0 block whitespace-nowrap text-gradient-brand"
+            className="absolute inset-x-0 top-0 block whitespace-nowrap text-accent"
             initial={{ y: '100%', opacity: 0, filter: 'blur(10px)', rotateX: -60 }}
             animate={{ y: '0%', opacity: 1, filter: 'blur(0px)', rotateX: 0 }}
             exit={{ y: '-100%', opacity: 0, filter: 'blur(10px)', rotateX: 60 }}

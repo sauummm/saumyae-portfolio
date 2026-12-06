@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             fontSize: 26,
             fontWeight: 600,
             letterSpacing: 4,
-            color: '#c6f432',
+            color: '#f5f5f5',
           }}
         >
           {site.role.toUpperCase()}
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
               width: 48,
               height: 8,
               borderRadius: 4,
-              backgroundColor: '#6366f1',
+              backgroundColor: '#f5f5f5',
             }}
           />
           <div style={{ display: 'flex', marginLeft: 16, fontSize: 28, color: '#5b6270' }}>

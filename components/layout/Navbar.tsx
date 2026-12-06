@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { cn } from '@/lib/utils';
 import { site } from '@/content/site';
+import { useIntroReady } from '@/components/intro/Intro';
 
 const NAV_ITEMS = [
   { href: '#about', label: 'Story' },
@@ -16,11 +17,6 @@ const NAV_ITEMS = [
   { href: '#education', label: 'Credentials' },
   { href: '#contact', label: 'Contact' },
 ] as const;
-
-const initials = site.name
-  .split(' ')
-  .map((part) => part[0])
-  .join('');
 
 /**
  * A floating glass pill, detached from the top edge. It drops in once the
@@ -33,6 +29,8 @@ export function Navbar() {
   const [activeId, setActiveId] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
+  // Drops in once the intro's glass has broken, not unseen underneath it.
+  const ready = useIntroReady();
 
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 40));
 
@@ -64,8 +62,8 @@ export function Navbar() {
     <motion.header
       className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5"
       initial={{ y: -90, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.6 }}
+      animate={ready ? { y: 0, opacity: 1 } : undefined}
+      transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.4 }}
     >
       <div className="w-full max-w-4xl">
         <nav
@@ -76,10 +74,8 @@ export function Navbar() {
         >
           {/* Reuses the skip-link's #main-content target rather than adding a second id for "top". */}
           <Link href="/#main-content" className="group flex items-center gap-2.5 rounded-full pr-2" aria-label={`${site.name} — back to top`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[conic-gradient(from_140deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent))] font-serif text-lg italic text-accent-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-transform duration-500 group-hover:rotate-[360deg]">
-              {initials}
-            </span>
-            <span className="hidden text-sm font-semibold tracking-tight text-foreground lg:inline">{site.name}</span>
+            {/* A typeset wordmark: there is no logo, so none is invented. */}
+            <span className="pl-3 text-sm font-semibold text-foreground">{site.name}</span>
           </Link>
 
           <ul className="hidden items-center md:flex">
@@ -115,7 +111,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
             >
@@ -156,7 +152,7 @@ export function Navbar() {
                       href={`/${item.href}`}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        'block rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-muted-foreground hover:bg-white/10 hover:text-foreground',
+                        'block rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-muted-foreground hover:bg-foreground/10 hover:text-foreground',
                         activeId === item.href.slice(1) && 'text-foreground'
                       )}
                     >

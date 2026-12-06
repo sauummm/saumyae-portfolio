@@ -6,8 +6,9 @@ import { cn } from '@/lib/utils';
 
 interface RevealTextProps {
   /**
-   * The text. Wrap words in *asterisks* to set them in the serif italic
-   * accent face with the brand gradient — e.g. "Why I build *end to end*".
+   * The text. Wrap a phrase in *asterisks* to keep it on one line
+   * (e.g. "Why I build *end to end*"). Headings stay one face, one weight
+   * and one colour: no italic or gradient accent word.
    */
   text: string;
   as?: ElementType;
@@ -40,14 +41,16 @@ export function RevealText({ text, as: Tag = 'h2', className, delay = 0 }: Revea
   const renderWord = (word: string, index: number, accent: boolean) => (
     <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom -mb-[0.12em]">
       <motion.span
-        className={cn(
-          'inline-block origin-bottom-left will-change-transform',
-          accent && 'font-serif font-normal italic tracking-normal text-gradient-brand pr-[0.06em]'
-        )}
-        initial={{ y: '110%', rotate: 6, opacity: 0 }}
-        whileInView={{ y: '0%', rotate: 0, opacity: 1 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.9, delay: delay + index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+        className={cn('inline-block origin-bottom-left will-change-transform', accent && 'text-foreground')}
+        variants={{
+          hidden: { y: '110%', rotate: 6, opacity: 0 },
+          visible: {
+            y: '0%',
+            rotate: 0,
+            opacity: 1,
+            transition: { duration: 0.9, delay: delay + index * 0.06, ease: [0.16, 1, 0.3, 1] },
+          },
+        }}
       >
         {word}
       </motion.span>
@@ -57,7 +60,9 @@ export function RevealText({ text, as: Tag = 'h2', className, delay = 0 }: Revea
   return (
     <Tag className={cn(className)}>
       <span className="sr-only">{plain}</span>
-      <span aria-hidden="true">
+      {/* The trigger watches the whole line: each word starts clipped out of
+          its own box, so watching a word would never see it enter. */}
+      <motion.span aria-hidden="true" initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}>
         {runs.map((run, r) => (
           <Fragment key={r}>
             {r > 0 && ' '}
@@ -81,7 +86,7 @@ export function RevealText({ text, as: Tag = 'h2', className, delay = 0 }: Revea
             )}
           </Fragment>
         ))}
-      </span>
+      </motion.span>
     </Tag>
   );
 }

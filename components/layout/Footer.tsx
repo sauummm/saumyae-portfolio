@@ -1,7 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { SocialIcon } from '@/components/ui/icons';
 import { Container } from '@/components/ui/Container';
-import { LinkButton } from '@/components/ui/Button';
 import { site } from '@/content/site';
 
 export function Footer() {
@@ -10,17 +8,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden pt-10">
       <Container>
-        <div className="glass flex flex-col items-start gap-6 rounded-[2rem] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
-          <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Got an idea <span className="font-serif font-normal italic text-gradient-brand">worth building?</span>
-          </p>
-          <LinkButton href="/#contact" size="lg">
-            Start a project
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </LinkButton>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass mt-6 flex flex-col gap-6 rounded-[2rem] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <p className="text-sm font-semibold text-foreground">{site.name}</p>
             <p className="mt-1 font-serif text-base italic text-muted-foreground">{site.role}</p>

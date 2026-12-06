@@ -25,23 +25,19 @@ export function Contact() {
           {/* Two slow light pools behind the glass. */}
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
             <motion.div
-              className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent/40 blur-3xl"
+              className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
               animate={{ x: [0, 80, 0], y: [0, 40, 0] }}
               transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.div
-              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-accent-2/30 blur-3xl"
+              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-accent-3/25 blur-3xl"
               animate={{ x: [0, -70, 0], y: [0, -40, 0] }}
               transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="glass-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-palette-emerald opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-palette-emerald" />
-              </span>
+            <span className="glass-chip inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground">
               Available for new projects
             </span>
             <span className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -58,7 +54,7 @@ export function Contact() {
           >
             <span className="relative">
               {user}
-              <span className="font-serif font-normal italic text-gradient-brand">@{domain}</span>
+              <span className="font-serif font-normal italic text-accent">@{domain}</span>
               <span
                 className="absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                 aria-hidden="true"

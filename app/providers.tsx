@@ -5,11 +5,11 @@ import { MotionConfig } from 'motion/react';
 import type { ReactNode } from 'react';
 
 /**
- * Dark-first, no system-preference override (deliberate — the glass
- * material and aurora backdrop are designed to glow against the night;
- * light mode is a fully supported frosted-pastel alternative via the toggle).
- * next-themes injects its own blocking inline script to avoid a flash of
- * the wrong theme on load; pair with `<html suppressHydrationWarning>`.
+ * Light-first: the black intro blows away to reveal a white page, so the
+ * site opens on white; dark mode is the same black-and-white system at
+ * night, via the toggle. No system-preference override. next-themes
+ * injects its own blocking inline script to avoid a flash of the wrong
+ * theme on load; pair with `<html suppressHydrationWarning>`.
  *
  * `MotionConfig reducedMotion="user"` makes every motion.* component in the
  * tree honor prefers-reduced-motion automatically (animations still run
@@ -20,7 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange
     >

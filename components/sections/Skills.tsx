@@ -1,12 +1,10 @@
 import { Section } from '@/components/ui/Section';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Reveal } from '@/components/motion/Reveal';
 import { RevealText } from '@/components/motion/RevealText';
-import { ServiceCard } from '@/components/services/ServiceCard';
+import { ServiceIndex } from '@/components/services/ServiceIndex';
+import { HairlineStack } from '@/components/fx/HairlineStack';
 import { services } from '@/content/services';
 import { skills } from '@/content/skills';
-import { cn } from '@/lib/utils';
 
 export function Skills() {
   return (
@@ -15,41 +13,34 @@ export function Skills() {
       title="What I can *build* for you"
       description="End-to-end delivery across the stack — from the data layer to the UI, with AI integration when the problem calls for it."
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service, index) => (
-          <Reveal key={service.title} delay={index * 0.08} y={40} className="h-full">
-            <ServiceCard service={service} />
-          </Reveal>
-        ))}
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <Reveal y={40} className="lg:col-span-7">
+          <ServiceIndex services={services} />
+        </Reveal>
+        <Reveal y={40} delay={0.1} className="lg:col-span-5">
+          <div className="glass mx-auto w-full max-w-md rounded-[2rem] p-6 lg:sticky lg:top-28">
+            <HairlineStack />
+          </div>
+        </Reveal>
       </div>
 
-      <div className="mt-24">
+      <div className="mt-28">
         <RevealText
           as="h3"
-          text="The *toolbox*"
-          className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.04em] text-foreground"
+          text="The toolbox"
+          className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-foreground"
         />
-        {/* Bento: alternate wide/narrow so the grid has rhythm, not a uniform wall. */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-6">
-          {skills.map((group, index) => (
-            <Reveal
-              key={group.category}
-              delay={(index % 3) * 0.08}
-              className={cn(index % 4 === 0 || index % 4 === 3 ? 'md:col-span-4' : 'md:col-span-2')}
-            >
-              <Card className="h-full">
-                <h4 className="font-serif text-2xl italic text-foreground">{group.category}</h4>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <Badge key={item} variant="outline">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </Card>
-            </Reveal>
+        {/* Set as a list, not a wall of cards: the category on the left, what's in it on the right. */}
+        <dl className="glass mt-10 grid grid-cols-1 gap-x-10 gap-y-8 rounded-[2rem] p-7 sm:p-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+          {skills.map((group) => (
+            <div key={group.category} className="contents">
+              <dt className="text-lg font-semibold text-foreground">{group.category}</dt>
+              <dd className="-mt-6 text-lg leading-relaxed text-muted-foreground text-pretty md:mt-0">
+                {group.items.join(', ')}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </Section>
   );

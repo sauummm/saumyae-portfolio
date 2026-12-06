@@ -29,10 +29,10 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
     >
       <div className="flex flex-col items-center">
         <motion.span
-          className="mt-8 h-3.5 w-3.5 shrink-0 rounded-full bg-linear-to-br from-accent to-accent-2 shadow-[0_0_20px_2px_var(--accent)] ring-4 ring-accent/20"
+          className="mt-8 h-3.5 w-3.5 shrink-0 rounded-full bg-accent ring-4 ring-accent/20"
           aria-hidden="true"
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
+          initial={{ scale: 0.5, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.35, delay: 0.15, type: 'spring', stiffness: 300 }}
         />
@@ -54,7 +54,7 @@ export function TimelineItem({ entry, isLast }: TimelineItemProps) {
           <h3 className="text-2xl font-semibold tracking-tight text-foreground">
             {entry.role}
             {entry.company && (
-              <span className="font-serif font-normal italic text-muted-foreground"> at {entry.company}</span>
+              <span className="font-normal text-muted-foreground"> at {entry.company}</span>
             )}
           </h3>
           <p className="glass-chip shrink-0 rounded-full px-3 py-1 text-xs text-muted-foreground">{dateLabel}</p>

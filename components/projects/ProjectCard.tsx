@@ -75,8 +75,8 @@ export function ProjectCard({ project, wide = false }: ProjectCardProps) {
       <div className="mt-auto pt-10">
         <h3
           className={cn(
-            'font-semibold leading-[1.02] tracking-[-0.035em] text-foreground',
-            wide ? 'text-[clamp(2rem,3.6vw,3.25rem)]' : 'text-[clamp(1.75rem,2.6vw,2.25rem)]'
+            'font-semibold tracking-[-0.035em] text-foreground',
+            wide ? 'text-[clamp(2rem,3.6vw,3.25rem)]/[1.05]' : 'text-[clamp(1.75rem,2.6vw,2.25rem)]/[1.08]'
           )}
         >
           {project.title}

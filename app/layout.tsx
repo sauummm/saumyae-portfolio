@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -10,6 +10,7 @@ import { Aurora } from '@/components/fx/Aurora';
 import { PointerTracker } from '@/components/fx/PointerTracker';
 import { ScrollProgress } from '@/components/fx/ScrollProgress';
 import { site } from '@/content/site';
+import { IntroGate } from '@/components/intro/Intro';
 import './globals.css';
 
 const geistSans = Geist({
@@ -32,6 +33,13 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const title = `${site.name} — ${site.role}`;
+
+// The site is light by default whatever the time or the browser's setting;
+// "only light" also keeps browsers from darkening it on their own.
+export const viewport: Viewport = {
+  colorScheme: 'only light',
+  themeColor: '#fafafa',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -76,16 +84,38 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* Every visit opens in light: a dark choice from an earlier visit is
+            forgotten before next-themes reads it. In Chromium, glass panes
+            also bend what is behind them, through the #lg-lens filter below. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{localStorage.removeItem('theme')}catch(e){}if(navigator.userAgentData)document.documentElement.classList.add('lg-refract')",
+          }}
+        />
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+          <filter id="lg-lens" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="3" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        {/* With scripts off the intro could never be broken, so it is never shown. */}
+        <noscript>
+          <style>{'#intro{display:none!important}body{overflow:auto!important}'}</style>
+        </noscript>
         <Providers>
-          <Aurora />
-          <PointerTracker />
-          <ScrollProgress />
-          <SkipLink />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <IntroGate>
+            <Aurora />
+            <PointerTracker />
+            <ScrollProgress />
+            <SkipLink />
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </IntroGate>
         </Providers>
         <Analytics />
         <SpeedInsights />

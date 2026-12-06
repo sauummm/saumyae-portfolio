@@ -48,7 +48,7 @@ export default async function OpengraphImage({
             fontSize: 26,
             fontWeight: 600,
             letterSpacing: 4,
-            color: '#c6f432',
+            color: '#f5f5f5',
           }}
         >
           CASE STUDY
@@ -86,7 +86,7 @@ export default async function OpengraphImage({
               width: 48,
               height: 8,
               borderRadius: 4,
-              backgroundColor: '#6366f1',
+              backgroundColor: '#f5f5f5',
             }}
           />
           <div

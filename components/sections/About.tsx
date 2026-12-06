@@ -32,7 +32,7 @@ export function About() {
               <p className="text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-[1.9rem]">
                 I never wanted to own just one layer of a product. In college I kept gravitating
                 toward the pieces that connected everything —{' '}
-                <span className="font-serif italic text-gradient-brand">the API, the data model, the UI on top</span>{' '}
+                <span className="font-serif italic text-foreground">the API, the data model, the UI on top</span>{' '}
                 — so when it was time to specialize, I didn&apos;t.
               </p>
             </Reveal>
@@ -47,7 +47,7 @@ export function About() {
                 <p className="leading-relaxed">
                   Outside day-to-day enterprise work, I follow the problems that stretch me — a
                   computer-vision safety system for railway platforms, an offline RAG chatbot built
-                  solo for a hackathon judged by a clinical-data nonprofit. Same habit every time:
+                  for a hackathon. Same habit every time:
                   understand the whole pipeline before trusting any one layer of it.
                 </p>
               </Reveal>

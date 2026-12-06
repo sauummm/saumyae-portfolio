@@ -43,7 +43,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-foreground">
               {project.title}
             </h1>
-            <p className="mt-5 font-serif text-2xl italic text-gradient-brand sm:text-3xl">{project.tagline}</p>
+            <p className="mt-5 font-serif text-2xl italic text-muted-foreground sm:text-3xl">{project.tagline}</p>
 
             <dl className="glass mt-8 flex flex-col gap-4 rounded-3xl p-6 text-sm sm:flex-row sm:gap-10">
               <div>
@@ -66,14 +66,13 @@ export function CaseStudy({ project }: { project: Project }) {
           </Reveal>
         </header>
 
-        {/* Disclosure banner — shown whenever the posture isn't public. Mirrors the
-            amber "warning" palette from Badge so the whole site reads one caution color. */}
+        {/* Disclosure banner, shown whenever the posture isn't public. */}
         {showDisclosure && project.disclosureNote && (
           <aside
             role="note"
-            className="mt-8 flex max-w-3xl gap-3 rounded-2xl border border-amber-200 bg-amber-100/80 p-5 backdrop-blur-md text-sm text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-200"
+            className="glass mt-8 flex max-w-3xl gap-3 rounded-2xl p-5 text-sm text-foreground"
           >
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
             <div>
               <p className="font-semibold">
                 {isConfidential ? 'Confidential — internal tool' : 'Disclosure notice'}

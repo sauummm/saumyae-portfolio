@@ -4,11 +4,12 @@ import { cn } from '@/lib/utils';
 export type BadgeVariant = 'default' | 'outline' | 'accent' | 'warning';
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'glass-chip text-muted-foreground hover:text-foreground',
-  outline: 'glass-chip text-foreground/85 hover:border-accent/50 hover:text-foreground',
-  accent: 'bg-linear-to-r from-accent to-accent-2 text-accent-foreground',
+  default: 'glass-chip text-muted-foreground',
+  outline: 'glass-chip text-foreground/85',
+  accent: 'bg-accent text-accent-foreground',
   // Used for "Case study in progress" / "Confidential" disclosure badges.
-  warning: 'bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300',
+  // Inverted, so it reads as a notice without a second colour.
+  warning: 'bg-foreground text-background',
 };
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

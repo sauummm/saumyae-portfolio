@@ -15,8 +15,6 @@ export interface PathStep {
 
 export interface PathContent {
   id: PathId;
-  /** In the URL: /?for=apps or /?for=ai. */
-  slug: string;
   /** The sheet this path is drawn on: paper (light) or cobalt (the classic blueprint). */
   sheet: 'paper' | 'cobalt';
   name: string;
@@ -42,7 +40,6 @@ export interface PathContent {
 export const PATHS: Record<PathId, PathContent> = {
   software: {
     id: 'software',
-    slug: 'apps',
     sheet: 'paper',
     name: 'Websites & apps',
     phrase: 'websites & apps',
@@ -104,7 +101,6 @@ export const PATHS: Record<PathId, PathContent> = {
 
   agentic: {
     id: 'agentic',
-    slug: 'ai',
     sheet: 'cobalt',
     name: 'AI workflows',
     phrase: 'AI workflows',
@@ -165,8 +161,5 @@ export const PATHS: Record<PathId, PathContent> = {
     },
   },
 };
-
-export const pathFromSlug = (slug: string | null): PathId | null =>
-  slug === PATHS.software.slug ? 'software' : slug === PATHS.agentic.slug ? 'agentic' : null;
 
 export const otherPath = (id: PathId): PathId => (id === 'software' ? 'agentic' : 'software');

@@ -164,18 +164,7 @@ export function Hero() {
         </button>
 
         <AnimatePresence mode="wait">
-          {gateOpen ? (
-            <motion.span
-              key="hint"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.6 }}
-              className="glass-chip pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-foreground md:right-auto md:left-1/2 md:top-full md:mr-0 md:mt-3 md:-translate-x-1/2 md:translate-y-0"
-            >
-              Drag, or pick a side
-            </motion.span>
-          ) : other ? (
+          {!gateOpen && other ? (
             <motion.button
               key={other.id}
               type="button"
@@ -195,15 +184,21 @@ export function Hero() {
         </AnimatePresence>
       </div>
 
-      {/* The brand, over the line, until a side is chosen. */}
+      {/* The name, across both sheets: drawn twice, once in each sheet's
+          colours, each copy cut along the same line as its sheet. Drag the
+          line and the colour change travels through the letters. It lifts
+          away once a side is chosen. */}
       <motion.div
-        className="pointer-events-none absolute inset-x-0 top-5 z-20 flex justify-center px-4 sm:top-7"
-        animate={{ opacity: gateOpen ? 1 : 0, y: gateOpen ? 0 : -12 }}
-        transition={{ duration: 0.4 }}
+        className="pointer-events-none absolute inset-0 z-[15]"
+        initial={false}
+        animate={{ opacity: gateOpen ? 1 : 0, y: gateOpen ? 0 : -40 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="glass-chip rounded-2xl px-5 py-2.5 text-center">
-          <h1 className="text-base font-semibold text-foreground">The Blueprint</h1>
-          <p className="text-xs text-muted-foreground">Which blueprint do you need?</p>
+        <div className="sheet-cobalt absolute inset-0" aria-hidden="true">
+          <BigTitle />
+        </div>
+        <div className="sheet-paper split-first absolute inset-0">
+          <BigTitle heading />
         </div>
       </motion.div>
     </section>
@@ -239,7 +234,7 @@ function Sheet({ content, first = false, open, hidden, onPointerEnter, onPointer
         <div
           className={cn(
             'flex flex-col px-6 sm:px-10 md:justify-center md:px-[5vw] xl:px-[6vw]',
-            first ? 'row-start-1 justify-end pb-9 pt-24 md:col-start-1 md:py-0' : 'row-start-2 justify-start pt-9 md:col-start-2 md:row-start-1 md:py-0'
+            first ? 'row-start-1 justify-end pb-14 pt-24 md:col-start-1 md:pb-0 md:pt-[20vh]' : 'row-start-2 justify-start pt-14 md:col-start-2 md:row-start-1 md:pb-0 md:pt-[20vh]'
           )}
         >
           <span className="glass-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-foreground">
@@ -294,6 +289,24 @@ function Sheet({ content, first = false, open, hidden, onPointerEnter, onPointer
           </motion.div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * "The Blueprint", set big. On a phone it sits left, on the line between
+ * the two sheets; from md up it is centred across the top, over the line.
+ */
+function BigTitle({ heading = false }: { heading?: boolean }) {
+  const Tag = heading ? 'h1' : 'p';
+  return (
+    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 md:top-[7vh] md:translate-y-0 md:px-0 md:text-center">
+      <Tag className="text-3d whitespace-nowrap text-[clamp(2.4rem,9.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.055em] text-foreground">
+        The Blueprint
+      </Tag>
+      <p className="mt-4 hidden font-serif text-[clamp(1.1rem,1.5vw,1.5rem)] italic text-foreground md:block">
+        Which one do you need? Drag the line, or pick a side.
+      </p>
     </div>
   );
 }

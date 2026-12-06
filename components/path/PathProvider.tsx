@@ -2,26 +2,22 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import { PATHS, pathFromSlug, type PathId } from '@/content/paths';
+import { PATHS, type PathId } from '@/content/paths';
 
 /**
  * Which blueprint the visitor came for: websites & apps, or AI workflows.
  * Chosen on the split first screen, switchable from the hero's edge and the
- * navbar at any time. Kept in the URL (/?for=apps, /?for=ai) so a reload or
- * a shared link opens on the same side, and in memory across client-side
- * navigation; a plain visit to "/" asks again.
+ * navbar at any time. Kept in memory only: it survives client-side
+ * navigation (to a project and back), and every reload asks again.
  *
  * The chosen path's sheet goes on <html> (paper or cobalt; see globals.css),
  * so the whole page takes its colours. Before a choice, the page is paper.
  */
 
-let current: PathId | null | undefined;
+let current: PathId | null = null;
 const listeners = new Set<() => void>();
 
-function read(): PathId | null {
-  if (current === undefined) current = pathFromSlug(new URLSearchParams(window.location.search).get('for'));
-  return current;
-}
+const read = () => current;
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
@@ -31,9 +27,6 @@ function subscribe(listener: () => void) {
 export function choosePath(next: PathId) {
   if (current === next) return;
   current = next;
-  const url = new URL(window.location.href);
-  url.searchParams.set('for', PATHS[next].slug);
-  window.history.replaceState(null, '', url);
   listeners.forEach((l) => l());
 }
 

@@ -90,14 +90,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* Every visit opens in light: a dark choice from an earlier visit is
-            forgotten before next-themes reads it. A link to the AI workflows
-            blueprint (?for=ai) opens on its cobalt sheet from the first paint.
-            In Chromium, glass panes also bend what is behind them, through
+            forgotten before next-themes reads it. In Chromium, glass panes also bend what is behind them, through
             the #lg-lens filter below. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{localStorage.removeItem('theme')}catch(e){}var d=document.documentElement;if(navigator.userAgentData)d.classList.add('lg-refract');if(/[?&]for=ai(&|$)/.test(location.search))d.classList.add('sheet-cobalt')",
+              "try{localStorage.removeItem('theme')}catch(e){}var d=document.documentElement;if(navigator.userAgentData)d.classList.add('lg-refract')",
           }}
         />
         <svg aria-hidden="true" width="0" height="0" className="absolute">

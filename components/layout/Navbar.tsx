@@ -7,7 +7,8 @@ import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { cn } from '@/lib/utils';
 import { site } from '@/content/site';
-import { useIntroReady } from '@/components/intro/Intro';
+import { choosePath, useGateOpen, usePath } from '@/components/path/PathProvider';
+import { PATHS, type PathId } from '@/content/paths';
 
 const NAV_ITEMS = [
   { href: '#journey', label: 'Journey' },
@@ -29,8 +30,8 @@ export function Navbar() {
   const [activeId, setActiveId] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
-  // Drops in once the intro's glass has broken, not unseen underneath it.
-  const ready = useIntroReady();
+  // Stays away while the first screen asks which blueprint; drops in once one is chosen.
+  const ready = !useGateOpen();
 
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 40));
 
@@ -64,8 +65,9 @@ export function Navbar() {
       initial={{ y: -90, opacity: 0 }}
       animate={ready ? { y: 0, opacity: 1 } : undefined}
       transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.4 }}
+      inert={!ready}
     >
-      <div className="w-full max-w-4xl">
+      <div className="w-full max-w-5xl">
         <nav
           className={cn(
             'glass flex items-center justify-between gap-4 rounded-full pl-2 pr-2 transition-[padding] duration-500',
@@ -78,7 +80,7 @@ export function Navbar() {
             <span className="pl-3 text-sm font-semibold text-foreground">{site.name}</span>
           </Link>
 
-          <ul className="hidden items-center md:flex">
+          <ul className="hidden items-center lg:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.href.slice(1);
               return (
@@ -107,11 +109,12 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-1">
+            <PathSwitch />
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
             >
@@ -138,7 +141,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -12, scale: 0.96, filter: 'blur(8px)' }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="glass mt-2 origin-top overflow-hidden rounded-3xl md:hidden"
+              className="glass mt-2 origin-top overflow-hidden rounded-3xl lg:hidden"
             >
               <ul className="flex flex-col p-2">
                 {NAV_ITEMS.map((item, i) => (
@@ -166,5 +169,46 @@ export function Navbar() {
         </AnimatePresence>
       </div>
     </motion.header>
+  );
+}
+
+const SWITCH: { id: PathId; label: string; short: string }[] = [
+  { id: 'software', label: 'Websites', short: 'Web' },
+  { id: 'agentic', label: 'AI workflows', short: 'AI' },
+];
+
+/** Websites or AI workflows: which blueprint the page is showing. The whole page follows it. */
+function PathSwitch() {
+  const path = usePath() ?? 'software';
+  return (
+    <div role="group" aria-label="Which blueprint" className="mr-1 flex rounded-full bg-foreground/10 p-0.5">
+      {SWITCH.map((item) => {
+        const on = path === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={on}
+            aria-label={PATHS[item.id].name}
+            onClick={() => choosePath(item.id)}
+            className={cn(
+              'relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              on ? 'text-[var(--ink-fg)]' : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            {on && (
+              <motion.span
+                layoutId="path-lens"
+                className="glass-ink absolute inset-0 rounded-full"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative sm:hidden">{item.short}</span>
+            <span className="relative hidden sm:inline">{item.label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }

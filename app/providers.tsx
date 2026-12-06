@@ -5,9 +5,9 @@ import { MotionConfig } from 'motion/react';
 import type { ReactNode } from 'react';
 
 /**
- * Light-first: the black intro blows away to reveal a white page, so the
- * site opens on white; dark mode is the same black-and-white system at
- * night, via the toggle. No system-preference override. next-themes
+ * Light-first: every visit opens in light, whatever the time or the
+ * browser's setting; dark (each blueprint's sheet at night) is the toggle.
+ * No system-preference override. next-themes
  * injects its own blocking inline script to avoid a flash of the wrong
  * theme on load; pair with `<html suppressHydrationWarning>`.
  *

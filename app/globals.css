@@ -1,4 +1,4 @@
-/* Hallmark · redesign: polish · built: the project · genre: editorial · theme: brand (The Blueprint: paper and cobalt) · signature: the blueprint that draws itself as the page scrolls */
+/* Hallmark · redesign: polish · built: the project · genre: editorial · theme: brand (The Blueprint: two sheets, paper for websites and apps, cobalt for AI workflows) · signature: a split first screen, a line you drag towards the blueprint you need, then that blueprint drawing itself as the page scrolls */
 /* critique: the name carries the page; the risk was glass, glow and gradient used as decoration, so cards, icon tiles and accent words were cut back to the few that mean something */
 /* waive 29: glass panels are the site's chosen material · waive 48: the .dark block is the dark theme's token block */
 @import "tailwindcss";
@@ -15,22 +15,23 @@
  * components/fx/BlueprintBackdrop.tsx), not a flat color. Sections are transparent.
  * ------------------------------------------------------------------ */
 /*
- * The Blueprint. Two layers in each theme, always in opposite tones:
- *   light (the default): blueprint paper, a pale blue-white sheet with navy
- *     ink and a faint blue grid; the components are deep blueprint-blue
- *     liquid glass with white type
- *   dark (the toggle): the classic blueprint, a deep cobalt sheet with
- *     white ink and a white grid; the components are frosted white liquid
- *     glass, still see-through, with navy type
- * Page tokens sit on :root and .dark; the component scope below swaps them
- * inside every .glass, .glass-chip and .glass-scope. --bp-* is the drawing
- * ink and the grid of the sheet behind everything.
+ * The Blueprint: two sheets, one for each blueprint the site offers, always
+ * in opposite tones, and darker at night.
+ *   paper  (websites & apps): pale blueprint paper, navy ink, deep-blue
+ *          liquid glass components with white type. At night: dusk, the
+ *          same paper in low light.
+ *   cobalt (AI workflows): the classic blueprint, a deep cobalt sheet,
+ *          white ink, frosted white liquid glass with navy type. At night:
+ *          midnight.
+ * A sheet is a class: on <html> for the whole page (set from the chosen
+ * path, paper by default) and on each half of the split first screen. A
+ * sheet sets the page tokens and, as --c-*, the tokens its components
+ * use; every .glass, .glass-chip and .glass-scope takes the --c-* of the
+ * nearest sheet above it, so two sheets side by side each keep their own.
+ * --bp-* is the drawing ink and the grid.
  */
-:root {
-  /* The intro is the blueprint sheet itself, in both themes. */
-  --intro-ground: #0b2b62;
-  --intro-muted: #a9bfe3;
-
+:root,
+.sheet-paper {
   --background: #f3f7fd;
   --foreground: #0b1e3f;
   --muted: rgba(11, 30, 63, 0.04);
@@ -42,28 +43,108 @@
   --accent-foreground: #f3f7fd;
   --accent-2: #2a5bb0;
   --accent-3: #8aa6d6;
-  --gradient-brand: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
   --palette-blue: #123a7a;
   --palette-emerald: #2a5bb0;
   --palette-amber: #0b2b62;
   --palette-rose: #4a6fae;
-
   --bp-ink: rgba(26, 78, 168, 0.4);
   --bp-ink-soft: rgba(26, 78, 168, 0.3);
   --bp-grid: rgba(26, 78, 168, 0.07);
   --bp-grid-major: rgba(26, 78, 168, 0.13);
-
-  /* Ink glass, the primary action: deep blue on the paper. */
   --ink-1: rgba(42, 91, 176, 0.92);
   --ink-2: rgba(9, 34, 82, 0.95);
   --ink-rim: rgba(255, 255, 255, 0.45);
   --ink-fg: #f3f7fd;
-
   --grain-opacity: 0.06;
   --extrude: #8aa6d6;
+  --split-line: #7f9fd3;
+
+  /* Its components: deep blueprint-blue glass, white type. */
+  --c-background: #0b2552;
+  --c-foreground: #f3f7fd;
+  --c-muted: rgba(255, 255, 255, 0.06);
+  --c-muted-foreground: #b7c9e8;
+  --c-border: rgba(220, 235, 255, 0.16);
+  --c-ring: #f3f7fd;
+  --c-accent: #f3f7fd;
+  --c-accent-foreground: #0b2b62;
+  --c-accent-2: #c9dbf7;
+  --c-accent-3: #86a5d8;
+  --c-extrude: #06204d;
+  --c-bp-ink: rgba(225, 237, 255, 0.6);
+  --c-ink-1: rgba(255, 255, 255, 0.98);
+  --c-ink-2: rgba(214, 228, 250, 0.92);
+  --c-ink-rim: rgba(255, 255, 255, 1);
+  --c-ink-fg: #0b2b62;
+  --glass-tint: rgba(36, 86, 172, 0.86);
+  --glass-tint-2: rgba(9, 36, 88, 0.76);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-rim: rgba(255, 255, 255, 0.38);
+  --glass-low: rgba(2, 14, 40, 0.6);
+  --glass-glare: rgba(255, 255, 255, 0.2);
+  --glass-filter: blur(16px) saturate(150%) brightness(0.9);
+  --glass-shadow: 0 1px 2px rgba(11, 30, 63, 0.12), 0 12px 26px -12px rgba(11, 30, 63, 0.32), 0 36px 72px -34px rgba(11, 30, 63, 0.45);
+  --glass-spot: rgba(255, 255, 255, 0.12);
 }
 
-.dark {
+.dark,
+.dark .sheet-paper {
+  /* Dusk: the paper in low light. */
+  --background: #b3c2dc;
+  --foreground: #081733;
+  --muted: rgba(8, 23, 51, 0.05);
+  --muted-foreground: #273a60;
+  --card: rgba(8, 23, 51, 0.05);
+  --border: rgba(8, 30, 72, 0.2);
+  --ring: #0c2c64;
+  --accent: #0c2c64;
+  --accent-foreground: #e6eefa;
+  --accent-2: #1d4a98;
+  --accent-3: #4b6ca6;
+  --palette-blue: #0c2c64;
+  --palette-emerald: #1d4a98;
+  --palette-amber: #061f4a;
+  --palette-rose: #3c5d98;
+  --bp-ink: rgba(8, 38, 98, 0.42);
+  --bp-ink-soft: rgba(8, 38, 98, 0.3);
+  --bp-grid: rgba(8, 38, 98, 0.08);
+  --bp-grid-major: rgba(8, 38, 98, 0.16);
+  --ink-1: rgba(30, 72, 150, 0.95);
+  --ink-2: rgba(6, 26, 66, 0.96);
+  --ink-rim: rgba(255, 255, 255, 0.35);
+  --ink-fg: #e6eefa;
+  --grain-opacity: 0.06;
+  --extrude: #6a86b8;
+  --split-line: #4f6fa8;
+
+  --c-background: #071a3d;
+  --c-foreground: #e6eefa;
+  --c-muted: rgba(255, 255, 255, 0.06);
+  --c-muted-foreground: #a9bde0;
+  --c-border: rgba(220, 235, 255, 0.15);
+  --c-ring: #e6eefa;
+  --c-accent: #e6eefa;
+  --c-accent-foreground: #071a3d;
+  --c-accent-2: #c0d3f2;
+  --c-accent-3: #7f9fd3;
+  --c-extrude: #020c22;
+  --c-bp-ink: rgba(210, 226, 252, 0.55);
+  --c-ink-1: rgba(236, 243, 253, 0.97);
+  --c-ink-2: rgba(196, 213, 242, 0.9);
+  --c-ink-rim: rgba(255, 255, 255, 1);
+  --c-ink-fg: #071a3d;
+  --glass-tint: rgba(24, 62, 134, 0.9);
+  --glass-tint-2: rgba(5, 22, 56, 0.84);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-rim: rgba(255, 255, 255, 0.3);
+  --glass-low: rgba(0, 8, 26, 0.65);
+  --glass-glare: rgba(255, 255, 255, 0.16);
+  --glass-filter: blur(16px) saturate(140%) brightness(0.8);
+  --glass-shadow: 0 1px 2px rgba(4, 14, 36, 0.2), 0 14px 28px -12px rgba(4, 14, 36, 0.45), 0 36px 72px -34px rgba(4, 14, 36, 0.6);
+  --glass-spot: rgba(255, 255, 255, 0.1);
+}
+
+.sheet-cobalt {
   --background: #0b2b62;
   --foreground: #eef4ff;
   --muted: rgba(238, 244, 255, 0.06);
@@ -79,81 +160,34 @@
   --palette-emerald: #c9dbf7;
   --palette-amber: #ffffff;
   --palette-rose: #a9bfe3;
-
   --bp-ink: rgba(225, 237, 255, 0.45);
   --bp-ink-soft: rgba(225, 237, 255, 0.32);
   --bp-grid: rgba(225, 237, 255, 0.07);
   --bp-grid-major: rgba(225, 237, 255, 0.14);
-
-  /* Ink glass: white on the blue sheet. */
   --ink-1: rgba(255, 255, 255, 0.98);
   --ink-2: rgba(214, 228, 250, 0.92);
   --ink-rim: rgba(255, 255, 255, 1);
   --ink-fg: #0b2b62;
-
   --grain-opacity: 0.05;
   --extrude: #06204d;
-}
 
-/* Light theme components: deep blueprint-blue liquid glass, white type. */
-:root :is(.glass, .glass-chip, .glass-scope) {
-  --background: #0b2552;
-  --foreground: #f3f7fd;
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #b7c9e8;
-  --border: rgba(220, 235, 255, 0.16);
-  --ring: #f3f7fd;
-  --accent: #f3f7fd;
-  --accent-foreground: #0b2b62;
-  --accent-2: #c9dbf7;
-  --accent-3: #86a5d8;
-  --extrude: #06204d;
-  --palette-blue: #eef4ff;
-  --palette-emerald: #c9dbf7;
-  --palette-amber: #ffffff;
-  --palette-rose: #a9bfe3;
-  --bp-ink: rgba(225, 237, 255, 0.6);
-  /* Inside a blue pane the primary action turns white. */
-  --ink-1: rgba(255, 255, 255, 0.98);
-  --ink-2: rgba(214, 228, 250, 0.92);
-  --ink-rim: rgba(255, 255, 255, 1);
-  --ink-fg: #0b2b62;
-
-  --glass-tint: rgba(36, 86, 172, 0.86);
-  --glass-tint-2: rgba(9, 36, 88, 0.76);
-  --glass-edge: rgba(255, 255, 255, 0.12);
-  --glass-rim: rgba(255, 255, 255, 0.38);
-  --glass-low: rgba(2, 14, 40, 0.6);
-  --glass-glare: rgba(255, 255, 255, 0.2);
-  --glass-filter: blur(16px) saturate(150%) brightness(0.9);
-  --glass-shadow: 0 1px 2px rgba(11, 30, 63, 0.12), 0 12px 26px -12px rgba(11, 30, 63, 0.32), 0 36px 72px -34px rgba(11, 30, 63, 0.45);
-  --glass-spot: rgba(255, 255, 255, 0.12);
-}
-
-/* Dark theme components: frosted white liquid glass, see-through, navy type. */
-.dark :is(.glass, .glass-chip, .glass-scope) {
-  --background: #eef4ff;
-  --foreground: #0b1e3f;
-  --muted: rgba(11, 30, 63, 0.05);
-  --muted-foreground: #2c3f63;
-  --border: rgba(11, 30, 63, 0.14);
-  --ring: #0b1e3f;
-  --accent: #123a7a;
-  --accent-foreground: #f3f7fd;
-  --accent-2: #2a5bb0;
-  --accent-3: #4a6fae;
-  --extrude: #8aa6d6;
-  --palette-blue: #123a7a;
-  --palette-emerald: #2a5bb0;
-  --palette-amber: #0b2b62;
-  --palette-rose: #4a6fae;
-  --bp-ink: rgba(26, 78, 168, 0.55);
-  /* Inside a white pane the primary action turns blue. */
-  --ink-1: rgba(42, 91, 176, 0.92);
-  --ink-2: rgba(9, 34, 82, 0.95);
-  --ink-rim: rgba(255, 255, 255, 0.45);
-  --ink-fg: #f3f7fd;
-
+  /* Its components: frosted white glass, navy type. */
+  --c-background: #eef4ff;
+  --c-foreground: #0b1e3f;
+  --c-muted: rgba(11, 30, 63, 0.05);
+  --c-muted-foreground: #2c3f63;
+  --c-border: rgba(11, 30, 63, 0.14);
+  --c-ring: #0b1e3f;
+  --c-accent: #123a7a;
+  --c-accent-foreground: #f3f7fd;
+  --c-accent-2: #2a5bb0;
+  --c-accent-3: #4a6fae;
+  --c-extrude: #8aa6d6;
+  --c-bp-ink: rgba(26, 78, 168, 0.55);
+  --c-ink-1: rgba(42, 91, 176, 0.92);
+  --c-ink-2: rgba(9, 34, 82, 0.95);
+  --c-ink-rim: rgba(255, 255, 255, 0.45);
+  --c-ink-fg: #f3f7fd;
   --glass-tint: rgba(255, 255, 255, 0.84);
   --glass-tint-2: rgba(240, 246, 255, 0.62);
   --glass-edge: rgba(255, 255, 255, 0.45);
@@ -163,6 +197,86 @@
   --glass-filter: blur(18px) saturate(160%) brightness(1.3);
   --glass-shadow: 0 1px 1px rgba(2, 14, 40, 0.3), 0 30px 70px -30px rgba(2, 14, 40, 0.8);
   --glass-spot: rgba(255, 255, 255, 0.5);
+}
+
+.dark.sheet-cobalt,
+.dark .sheet-cobalt {
+  /* Midnight: the cobalt sheet after dark. */
+  --background: #06162f;
+  --foreground: #e3ecfb;
+  --muted: rgba(227, 236, 251, 0.06);
+  --muted-foreground: #93a8cc;
+  --card: rgba(227, 236, 251, 0.05);
+  --border: rgba(170, 195, 240, 0.16);
+  --ring: #e3ecfb;
+  --accent: #e3ecfb;
+  --accent-foreground: #06162f;
+  --accent-2: #b9cdee;
+  --accent-3: #6d8cc2;
+  --palette-blue: #e3ecfb;
+  --palette-emerald: #b9cdee;
+  --palette-amber: #ffffff;
+  --palette-rose: #93a8cc;
+  --bp-ink: rgba(150, 182, 236, 0.38);
+  --bp-ink-soft: rgba(150, 182, 236, 0.26);
+  --bp-grid: rgba(150, 182, 236, 0.055);
+  --bp-grid-major: rgba(150, 182, 236, 0.11);
+  --ink-1: rgba(232, 240, 253, 0.96);
+  --ink-2: rgba(190, 208, 238, 0.9);
+  --ink-rim: rgba(255, 255, 255, 1);
+  --ink-fg: #06162f;
+  --grain-opacity: 0.05;
+  --extrude: #020a18;
+
+  --c-background: #dfe8f7;
+  --c-foreground: #0a1a38;
+  --c-muted: rgba(10, 26, 56, 0.05);
+  --c-muted-foreground: #2a3d63;
+  --c-border: rgba(10, 26, 56, 0.15);
+  --c-ring: #0a1a38;
+  --c-accent: #123a7a;
+  --c-accent-foreground: #eef4ff;
+  --c-accent-2: #2a5bb0;
+  --c-accent-3: #4a6fae;
+  --c-extrude: #7f9cc9;
+  --c-bp-ink: rgba(26, 78, 168, 0.55);
+  --c-ink-1: rgba(36, 80, 160, 0.94);
+  --c-ink-2: rgba(8, 30, 74, 0.96);
+  --c-ink-rim: rgba(255, 255, 255, 0.4);
+  --c-ink-fg: #eef4ff;
+  --glass-tint: rgba(225, 234, 250, 0.8);
+  --glass-tint-2: rgba(188, 206, 236, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.85);
+  --glass-low: rgba(2, 14, 40, 0.3);
+  --glass-glare: rgba(255, 255, 255, 0.7);
+  --glass-filter: blur(18px) saturate(140%) brightness(1.1);
+  --glass-shadow: 0 1px 1px rgba(0, 6, 20, 0.4), 0 30px 70px -30px rgba(0, 6, 20, 0.9);
+  --glass-spot: rgba(255, 255, 255, 0.4);
+}
+
+/* A component takes its sheet's component tokens. */
+:is(.glass, .glass-chip, .glass-scope) {
+  --background: var(--c-background);
+  --foreground: var(--c-foreground);
+  --muted: var(--c-muted);
+  --muted-foreground: var(--c-muted-foreground);
+  --border: var(--c-border);
+  --ring: var(--c-ring);
+  --accent: var(--c-accent);
+  --accent-foreground: var(--c-accent-foreground);
+  --accent-2: var(--c-accent-2);
+  --accent-3: var(--c-accent-3);
+  --extrude: var(--c-extrude);
+  --palette-blue: var(--c-accent);
+  --palette-emerald: var(--c-accent-2);
+  --palette-amber: var(--c-foreground);
+  --palette-rose: var(--c-accent-3);
+  --bp-ink: var(--c-bp-ink);
+  --ink-1: var(--c-ink-1);
+  --ink-2: var(--c-ink-2);
+  --ink-rim: var(--c-ink-rim);
+  --ink-fg: var(--c-ink-fg);
 }
 
 /* `inline` makes generated utilities (bg-background, text-foreground, ...)
@@ -390,30 +504,52 @@ html {
   mix-blend-mode: overlay;
 }
 
-/* ------------------------------ Intro ------------------------------- */
-/* components/intro/Intro.tsx: the page underneath stays still while the
-   glass is up. */
-html:has(#intro) body {
+/* --------------------------- Split screen --------------------------- */
+/* components/sections/Hero.tsx: the first screen is two sheets, one over
+   the other, and a line between them. --split is the share of the screen
+   the first (websites & apps) sheet gets: stacked top and bottom on
+   phones, side by side from md up. The page stays put until a side is chosen. */
+html:has([data-gate="open"]) body {
   overflow: hidden;
 }
-@keyframes intro-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
+.split-first {
+  clip-path: inset(0 0 calc((1 - var(--split)) * 100%) 0);
 }
-.intro-prompt {
-  animation: intro-pulse 2.4s ease-in-out infinite;
+.split-line {
+  top: calc(var(--split) * 100%);
+}
+.split-handle {
+  top: clamp(5.5rem, calc(var(--split) * 100%), calc(100% - 2.5rem));
+}
+/* Once a side is open the handle waits in the bottom corner, out of the diagram's way. */
+[data-docked] .split-handle {
+  top: calc(100% - 2.75rem);
+}
+@media (min-width: 768px) {
+  .split-first {
+    clip-path: inset(0 calc((1 - var(--split)) * 100%) 0 0);
+  }
+  .split-line {
+    top: 0;
+    left: calc(var(--split) * 100%);
+  }
+  .split-handle {
+    top: 50%;
+    left: clamp(1.75rem, calc(var(--split) * 100%), calc(100% - 1.75rem));
+  }
+  [data-docked] .split-handle {
+    top: calc(100% - 3.25rem);
+    left: clamp(3.25rem, calc(var(--split) * 100%), calc(100% - 3.25rem));
+  }
 }
 
-/* components/hero/LifecycleField.tsx: a loose stage chip drifts on its own slow loop. */
-@keyframes lc-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  33% { transform: translate3d(5px, -8px, 0); }
-  66% { transform: translate3d(-6px, 4px, 0); }
+/* The diagram's flow: dashes that travel along the connectors. */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -26; }
 }
-.lc-float {
-  animation: lc-float var(--lc-d, 6s) ease-in-out var(--lc-delay, 0s) infinite;
+.flow-dash {
+  animation: flow-dash 1.4s linear infinite;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   html {

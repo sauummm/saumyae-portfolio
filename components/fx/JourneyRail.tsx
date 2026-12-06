@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { cn } from '@/lib/utils';
+import { useGateOpen } from '@/components/path/PathProvider';
 
 /** The journey, in the order the page tells it: one stop per section. */
 const STAGES = [
-  { id: 'brief', label: 'You tell us' },
-  { id: 'journey', label: 'We draw it' },
-  { id: 'skills', label: 'We pick the layers' },
+  { id: 'brief', label: 'Your blueprint, chosen' },
+  { id: 'fit', label: 'What it fixes' },
+  { id: 'journey', label: 'How it comes to life' },
+  { id: 'skills', label: 'What we build with' },
   { id: 'projects', label: 'Built before' },
   { id: 'experience', label: 'Track record' },
   { id: 'education', label: 'Credentials' },
@@ -28,6 +30,7 @@ export function JourneyRail() {
   const { scrollYProgress } = useScroll();
   const [marks, setMarks] = useState<number[]>([]);
   const [active, setActive] = useState(0);
+  const gateOpen = useGateOpen();
 
   // Where each section starts, as a fraction of the page's scroll.
   useEffect(() => {
@@ -61,7 +64,7 @@ export function JourneyRail() {
     setActive(i);
   });
 
-  if (pathname !== '/' || marks.length === 0) return null;
+  if (pathname !== '/' || gateOpen || marks.length === 0) return null;
 
   return (
     <nav aria-label="The journey" className="fixed left-6 top-1/2 z-30 hidden h-[58vh] -translate-y-1/2 xl:block">

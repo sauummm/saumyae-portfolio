@@ -11,7 +11,7 @@ import { JourneyRail } from '@/components/fx/JourneyRail';
 import { PointerTracker } from '@/components/fx/PointerTracker';
 import { ScrollProgress } from '@/components/fx/ScrollProgress';
 import { site } from '@/content/site';
-import { IntroGate } from '@/components/intro/Intro';
+import { PathSheet } from '@/components/path/PathProvider';
 import './globals.css';
 
 const geistSans = Geist({
@@ -52,7 +52,10 @@ export const metadata: Metadata = {
   keywords: [
     'The Blueprint',
     'software studio',
-    'agentic AI',
+    'AI workflows',
+    'AI agents',
+    'website design',
+    'app development',
     'full-stack development',
     'React',
     'Next.js',
@@ -87,12 +90,14 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* Every visit opens in light: a dark choice from an earlier visit is
-            forgotten before next-themes reads it. In Chromium, glass panes
-            also bend what is behind them, through the #lg-lens filter below. */}
+            forgotten before next-themes reads it. A link to the AI workflows
+            blueprint (?for=ai) opens on its cobalt sheet from the first paint.
+            In Chromium, glass panes also bend what is behind them, through
+            the #lg-lens filter below. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{localStorage.removeItem('theme')}catch(e){}if(navigator.userAgentData)document.documentElement.classList.add('lg-refract')",
+              "try{localStorage.removeItem('theme')}catch(e){}var d=document.documentElement;if(navigator.userAgentData)d.classList.add('lg-refract');if(/[?&]for=ai(&|$)/.test(location.search))d.classList.add('sheet-cobalt')",
           }}
         />
         <svg aria-hidden="true" width="0" height="0" className="absolute">
@@ -102,23 +107,22 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </svg>
-        {/* With scripts off the intro could never be broken, so it is never shown. */}
+        {/* With scripts off no side can be chosen, so the page is never held on the first screen. */}
         <noscript>
-          <style>{'#intro{display:none!important}body{overflow:auto!important}'}</style>
+          <style>{'body{overflow:auto!important}'}</style>
         </noscript>
         <Providers>
-          <IntroGate>
-            <BlueprintBackdrop />
-            <JourneyRail />
-            <PointerTracker />
-            <ScrollProgress />
-            <SkipLink />
-            <Navbar />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </IntroGate>
+          <PathSheet />
+          <BlueprintBackdrop />
+          <JourneyRail />
+          <PointerTracker />
+          <ScrollProgress />
+          <SkipLink />
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
         </Providers>
         <Analytics />
         <SpeedInsights />

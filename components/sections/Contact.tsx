@@ -6,27 +6,29 @@ import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { site } from '@/content/site';
-
-// The mail opens already addressed, with a subject and the two questions
-// the journey starts from. The address itself is never printed on the page.
-const brief = `mailto:${site.email}?subject=${encodeURIComponent('My blueprint')}&body=${encodeURIComponent(
-  'What we do:\n\nWhat we want:\n\n'
-)}`;
-
-// The sheet's title block, filled in for the visitor: theirs, waiting on the brief.
-const TITLE_BLOCK = [
-  { k: 'Project', v: 'Yours' },
-  { k: 'Client', v: 'You' },
-  { k: 'Status', v: 'Waiting for your brief' },
-  { k: 'Sheet', v: '1 of 1' },
-];
+import { usePathContent } from '@/components/path/PathProvider';
 
 /**
  * The end of the journey: the blueprint behind the page has finished
- * drawing, and the visitor's own is one click away. No form, on purpose: the
+ * drawing, and the visitor's own is one click away, written for the path
+ * they chose. No form, on purpose: the
  * click opens their mail client with the brief already started.
  */
 export function Contact() {
+  const content = usePathContent();
+  // The mail opens already addressed, with the chosen path's subject and the
+  // questions its brief starts from. The address is never printed on the page.
+  const brief = `mailto:${site.email}?subject=${encodeURIComponent(content.brief.subject)}&body=${encodeURIComponent(
+    content.brief.questions
+  )}`;
+  // The sheet's title block, filled in for the visitor: theirs, waiting on the brief.
+  const titleBlock = [
+    { k: 'Project', v: content.brief.project },
+    { k: 'Client', v: 'You' },
+    { k: 'Status', v: 'Waiting for your brief' },
+    { k: 'Sheet', v: '1 of 1' },
+  ];
+
   return (
     <Section
       id="contact"
@@ -65,7 +67,7 @@ export function Contact() {
 
             {/* A title block, as on the corner of every drawing. */}
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] border border-border text-sm">
-              {TITLE_BLOCK.map((row, i) => (
+              {titleBlock.map((row, i) => (
                 <div key={row.k} className={i ? 'contents [&>*]:border-t [&>*]:border-border' : 'contents'}>
                   <dt className="border-r border-border px-4 py-2.5 text-muted-foreground">{row.k}</dt>
                   <dd className="px-4 py-2.5 font-medium text-foreground">{row.v}</dd>

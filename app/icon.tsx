@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
-// The Blueprint's mark: a B on blueprint blue. No external font/network call — matches the
+// The Clueprint's mark: a C on blueprint blue. No external font/network call — matches the
 // no-network constraint used in the project opengraph-image.tsx files.
 export default function Icon() {
   return new ImageResponse(
@@ -23,7 +23,7 @@ export default function Icon() {
           borderRadius: 6,
         }}
       >
-        B
+        C
       </div>
     ),
     { ...size }

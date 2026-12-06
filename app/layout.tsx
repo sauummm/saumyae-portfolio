@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   description: site.tagline,
   keywords: [
-    'The Blueprint',
+    'The Clueprint',
     'software studio',
     'AI workflows',
     'AI agents',

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowDown, ArrowRight, ChevronsLeftRight, ChevronsUpDown, Store, Users } from 'lucide-react';
-import { AnimatePresence, motion, useMotionValueEvent, useSpring } from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { PathDiagram } from '@/components/path/PathDiagram';
 import { choosePath, useGateOpen, usePath } from '@/components/path/PathProvider';
@@ -115,7 +115,7 @@ export function Hero() {
       ref={rootRef}
       data-gate={gateOpen ? 'open' : 'closed'}
       data-docked={path ? '' : undefined}
-      aria-label="Choose your blueprint"
+      aria-label="Choose your Clueprint"
       className="relative h-dvh min-h-[40rem] overflow-hidden"
       style={{ '--split': 0.5 } as CSSProperties}
     >
@@ -146,7 +146,7 @@ export function Hero() {
         <button
           type="button"
           role="slider"
-          aria-label={path ? `Switch to ${PATHS[otherPath(path)].name}` : 'Drag towards the blueprint you need'}
+          aria-label={path ? `Switch to ${PATHS[otherPath(path)].name}` : 'Follow your clue. Drag to choose.'}
           aria-orientation="horizontal"
           aria-valuemin={0}
           aria-valuemax={100}
@@ -164,7 +164,18 @@ export function Hero() {
         </button>
 
         <AnimatePresence mode="wait">
-          {!gateOpen && other ? (
+          {gateOpen ? (
+            <motion.span
+              key="hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 0.8 }}
+              className="glass-chip pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-foreground md:hidden"
+            >
+              Follow your clue. Drag to choose.
+            </motion.span>
+          ) : other ? (
             <motion.button
               key={other.id}
               type="button"
@@ -183,6 +194,16 @@ export function Hero() {
           ) : null}
         </AnimatePresence>
       </div>
+
+      {/* Wide screens: the hint stands at the foot of the line, clear of both sides' words. */}
+      <motion.span
+        className="split-hint glass-chip pointer-events-none absolute bottom-8 z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground md:block"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: gateOpen ? 1 : 0 }}
+        transition={{ delay: gateOpen ? 0.8 : 0, duration: 0.4 }}
+      >
+        Follow your clue. Drag to choose.
+      </motion.span>
 
       {/* The name, across both sheets: drawn twice, once in each sheet's
           colours, each copy cut along the same line as its sheet. Drag the
@@ -252,7 +273,7 @@ function Sheet({ content, first = false, open, hidden, onPointerEnter, onPointer
             {open ? (
               <>
                 <LinkButton href="#contact" size="lg">
-                  Start my blueprint
+                  Start my Clueprint
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </LinkButton>
                 <LinkButton href="#fit" variant="outline" size="lg" className="max-sm:hidden">
@@ -283,7 +304,7 @@ function Sheet({ content, first = false, open, hidden, onPointerEnter, onPointer
           >
             <PathDiagram content={content} />
             <p className="mt-4 hidden max-w-md text-sm leading-relaxed text-muted-foreground md:block">
-              <span className="font-semibold text-foreground">How the blueprint does it. </span>
+              <span className="font-semibold text-foreground">How the Clueprint does it. </span>
               {content.how}
             </p>
           </motion.div>
@@ -301,12 +322,43 @@ function BigTitle({ heading = false }: { heading?: boolean }) {
   const Tag = heading ? 'h1' : 'p';
   return (
     <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 md:top-[7vh] md:translate-y-0 md:px-0 md:text-center">
-      <Tag className="text-3d whitespace-nowrap text-[clamp(2.4rem,9.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.055em] text-foreground">
-        The Blueprint
+      <Tag
+        aria-label="The Clueprint"
+        className="text-3d whitespace-nowrap text-[clamp(2.4rem,9.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.055em] text-foreground"
+      >
+        The <span className="relative inline-block">C<ClueRing /></span>lueprint
       </Tag>
       <p className="mt-4 hidden font-serif text-[clamp(1.1rem,1.5vw,1.5rem)] italic text-foreground md:block">
-        Which one do you need? Drag the line, or pick a side.
+        Every great build starts with a clue.
       </p>
     </div>
+  );
+}
+
+/**
+ * The clue in the name: a magnifying-glass ring drawn round the C in the
+ * same thin ink line as the blueprint, once, as the page loads. Drawn in
+ * the letter's own colour, so it changes with the sheet like the rest.
+ */
+function ClueRing() {
+  const still = useReducedMotion();
+  const draw = (delay: number, duration: number) =>
+    still
+      ? { initial: false as const }
+      : {
+          initial: { pathLength: 0, opacity: 0 },
+          animate: { pathLength: 1, opacity: 1 },
+          transition: { pathLength: { delay, duration, ease: [0.65, 0, 0.35, 1] as const }, opacity: { delay, duration: 0.01 } },
+        };
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute left-[-0.09em] top-[0.02em] h-[0.92em] w-[0.92em] overflow-visible opacity-80"
+    >
+      <motion.circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth={3} strokeLinecap="round" {...draw(0.5, 1.1)} />
+      <motion.path d="M81 81 L104 104" stroke="currentColor" strokeWidth={5} strokeLinecap="round" {...draw(1.5, 0.35)} />
+    </svg>
   );
 }

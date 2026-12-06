@@ -46,10 +46,10 @@ const SHEET: Line[] = [
   { d: circle(1170, 800, 70) + circle(1170, 800, 56) + ' M1144 802 L1162 822 L1198 780', s: 0.89, e: 0.97 },
 ];
 const SHEET_LABELS: Label[] = [
-  { x: 1242, y: 868, text: 'The Blueprint', size: 22, weight: 700, s: 0.06, e: 0.1 },
+  { x: 1242, y: 868, text: 'The Clueprint', size: 22, weight: 700, s: 0.06, e: 0.1 },
   { x: 1416, y: 945, text: 'Sheet 1 of 1', size: 13, s: 0.09, e: 0.13 },
   { x: 1500, y: 176, text: 'N', size: 14, anchor: 'middle', weight: 600, s: 0.06, e: 0.09 },
-  { x: 108, y: 146, text: 'Your idea', size: 15, weight: 600, s: 0.08, e: 0.13 },
+  { x: 108, y: 146, text: 'Your clue', size: 15, weight: 600, s: 0.08, e: 0.13 },
   { x: 1170, y: 898, text: 'Live', size: 15, weight: 600, anchor: 'middle', s: 0.93, e: 0.98 },
 ];
 
@@ -79,7 +79,7 @@ const SOFTWARE: Line[] = [
   { d: arrow(922, 800, 1090, 800), s: 0.85, e: 0.89 },
 ];
 const SOFTWARE_LABELS: Label[] = [
-  { x: 1242, y: 905, text: 'Project: your website', size: 14, s: 0.08, e: 0.12 },
+  { x: 1242, y: 905, text: 'Case: your website', size: 14, s: 0.08, e: 0.12 },
   { x: 700, y: 124, text: 'Home', size: 15, weight: 600, anchor: 'middle', s: 0.2, e: 0.24 },
   { x: 500, y: 249, text: 'About', size: 14, anchor: 'middle', s: 0.26, e: 0.3 },
   { x: 700, y: 249, text: 'Services', size: 14, anchor: 'middle', s: 0.27, e: 0.31 },
@@ -127,7 +127,7 @@ const AGENTIC: Line[] = [
   { d: arrow(428, 810, 1090, 810), s: 0.84, e: 0.89 },
 ];
 const AGENTIC_LABELS: Label[] = [
-  { x: 1242, y: 905, text: 'Project: your AI workflow', size: 14, s: 0.08, e: 0.12 },
+  { x: 1242, y: 905, text: 'Case: your AI workflow', size: 14, s: 0.08, e: 0.12 },
   { x: 540, y: 286, text: 'Emails, forms, invoices', size: 15, weight: 600, s: 0.22, e: 0.27 },
   { x: 880, y: 124, text: 'Your AI agent', size: 15, weight: 600, s: 0.3, e: 0.35 },
   { x: 930, y: 250, text: 'Reads', size: 13, anchor: 'middle', s: 0.35, e: 0.39 },
@@ -150,10 +150,10 @@ const DRAWINGS: Record<PathId, { lines: Line[]; labels: Label[] }> = {
 
 // The title block's status line moves on as the drawing does.
 const STATUS: Label[] = [
-  { x: 1242, y: 945, text: 'Brief received', size: 13, s: 0.1, e: 0.2 },
+  { x: 1242, y: 945, text: 'Clue received', size: 13, s: 0.1, e: 0.2 },
   { x: 1242, y: 945, text: 'Drawing', size: 13, s: 0.2, e: 0.5 },
   { x: 1242, y: 945, text: 'Building', size: 13, s: 0.5, e: 0.88 },
-  { x: 1242, y: 945, text: 'Ready for you', size: 13, s: 0.88, e: 1.01 },
+  { x: 1242, y: 945, text: 'Case closed', size: 13, s: 0.88, e: 1.01 },
 ];
 
 const win = (el: El) => ({ '--s': el.s, '--e': el.e }) as CSSProperties;

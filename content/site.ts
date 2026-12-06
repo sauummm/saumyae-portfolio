@@ -19,16 +19,16 @@ const phone = '+91-9599588492';
  * as a mailto target, never printed on the page.
  */
 export const site: SiteConfig = {
-  name: 'The Blueprint',
+  name: 'The Clueprint',
   role: 'Software and agentic AI, drawn then built',
   tagline:
-    'Tell us what you do and what you want. We turn it into a blueprint, then build it: production software end to end, and the agentic AI on top of it.',
+    'Tell us what you do and what you want. We turn it into a Clueprint, then build it: production software end to end, and the agentic AI on top of it.',
   location: 'Hyderabad, India',
   email: 'saumyae12@icloud.com',
   phone,
   url: 'https://saumyae-portfolio.vercel.app',
   social: [
-    { label: 'Email', href: 'mailto:saumyae12@icloud.com?subject=My%20blueprint', icon: 'mail' },
+    { label: 'Email', href: 'mailto:saumyae12@icloud.com?subject=My%20Clueprint', icon: 'mail' },
     { label: 'WhatsApp', href: `https://wa.me/${phone.replace(/\D/g, '')}`, icon: 'whatsapp' },
     { label: 'Call', href: `tel:${phone}`, icon: 'phone' },
   ],

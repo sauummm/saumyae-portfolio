@@ -537,6 +537,9 @@ html:has([data-gate="open"]) body {
     top: 50%;
     left: clamp(1.75rem, calc(var(--split) * 100%), calc(100% - 1.75rem));
   }
+  .split-hint {
+    left: calc(var(--split) * 100%);
+  }
   [data-docked] .split-handle {
     top: calc(100% - 3.25rem);
     left: clamp(3.25rem, calc(var(--split) * 100%), calc(100% - 3.25rem));

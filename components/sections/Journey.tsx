@@ -22,8 +22,20 @@ export function Journey() {
       id="journey"
       key={content.id}
       title={content.journeyTitle}
-      description="Five steps, and you see each one take shape. Keep scrolling: the blueprint behind this page is drawn the same way."
+      description="Five steps, and you see each one take shape. Keep scrolling: the Clueprint behind this page is drawn the same way."
     >
+      <Reveal y={24}>
+        <div className="glass mx-auto mb-14 max-w-3xl rounded-[1.75rem] p-6 sm:p-8">
+          <h3 className="text-xl font-semibold text-foreground sm:text-2xl">Why Clueprint</h3>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
+            Most people know what they need from software but can’t yet picture it. That’s the clue. We take what you
+            tell us about your business, your customers and the work that slows you down, and turn it into a Clueprint:
+            a clear drawing of what we’ll build, how it fits together and what it will cost, made before anything is
+            built. <span className="text-foreground">You agree to the drawing, and we build exactly that.</span>
+          </p>
+        </div>
+      </Reveal>
+
       <ol className="relative mx-auto max-w-3xl">
         {/* The line the journey runs along. */}
         <span aria-hidden="true" className="absolute bottom-10 left-7 top-7 border-l border-dashed border-foreground/30" />
@@ -54,7 +66,7 @@ export function Journey() {
           </p>
           <Button variant="outline" onClick={() => choosePath(other.id)}>
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-            See the {other.phrase} blueprint
+            See the {other.phrase} Clueprint
           </Button>
         </div>
       </Reveal>

@@ -34,7 +34,7 @@ export interface PathContent {
   painsTitle: string;
   journeyTitle: string;
   steps: PathStep[];
-  brief: { subject: string; project: string; questions: string };
+  brief: { subject: string; questions: string };
 }
 
 export const PATHS: Record<PathId, PathContent> = {
@@ -43,9 +43,9 @@ export const PATHS: Record<PathId, PathContent> = {
     sheet: 'paper',
     name: 'Websites & apps',
     phrase: 'websites & apps',
-    kicker: 'For when your business needs to be found, booked or bought from.',
+    kicker: 'Clue: your customers can’t find you, book you or buy from you easily.',
     pitch:
-      'Tell us what your business does and what your customers need. We draw the blueprint, every page and every button, then build it and put it live.',
+      'Tell us what your business does and what your customers need. We draw the Clueprint, every page and every button, then build it and put it live.',
     cta: 'Build my website or app',
     diagram: {
       loop: false,
@@ -56,15 +56,15 @@ export const PATHS: Record<PathId, PathContent> = {
         { icon: 'bell', title: 'You get the order', note: 'Straight to your phone or inbox' },
       ],
     },
-    how: 'Your blueprint shows every page before we build a thing, so you know what you are getting and what it costs.',
-    painsTitle: 'Sound *familiar?*',
+    how: 'Your Clueprint shows every page before we build a thing, so you know what you are getting and what it costs.',
+    painsTitle: 'Spot the *clues*',
     pains: [
       { pain: 'People search for what you do and find someone else.', fix: 'A site built to show up on Google and maps, with your name on it.' },
       { pain: 'Bookings arrive by phone, on paper, and some get lost.', fix: 'Online booking and payments, with reminders sent for you.' },
       { pain: 'It looks fine on a laptop and falls apart on a phone.', fix: 'Designed for the phone first, where most of your customers are.' },
       { pain: 'Changing one line means waiting on someone.', fix: 'Pages you can edit yourself, and us on call for the rest.' },
     ],
-    journeyTitle: 'How your website *comes to life*',
+    journeyTitle: 'From clue to Clueprint *to product*',
     steps: [
       {
         title: 'You tell us',
@@ -72,7 +72,7 @@ export const PATHS: Record<PathId, PathContent> = {
         get: 'A one-page brief, in your words',
       },
       {
-        title: 'We draw the blueprint',
+        title: 'We draw the Clueprint',
         text: 'Every page, what it says and how it looks on a phone, drawn before any code. You change it until it is right.',
         get: 'A plan you can click through, and a fixed price',
       },
@@ -93,8 +93,7 @@ export const PATHS: Record<PathId, PathContent> = {
       },
     ],
     brief: {
-      subject: 'My website blueprint',
-      project: 'Your website or app',
+      subject: 'My website Clueprint',
       questions: 'What my business does:\n\nWho my customers are:\n\nWhat they should be able to do on the site:\n\n',
     },
   },
@@ -104,9 +103,9 @@ export const PATHS: Record<PathId, PathContent> = {
     sheet: 'cobalt',
     name: 'AI workflows',
     phrase: 'AI workflows',
-    kicker: 'For when the same work eats your team’s day.',
+    kicker: 'Clue: the same work takes up your team’s day, every day.',
     pitch:
-      'Show us the tasks you repeat. We draw the blueprint, what the AI does and where it asks you first, then build an agent that does the work, day and night.',
+      'Show us the tasks you repeat. We draw the Clueprint, what the AI does and where it asks you first, then build an agent that does the work, day and night.',
     cta: 'Automate my workflow',
     diagram: {
       loop: true,
@@ -118,15 +117,15 @@ export const PATHS: Record<PathId, PathContent> = {
         { icon: 'done', title: 'Done, and on record', note: 'Replied, filed, followed up' },
       ],
     },
-    how: 'Your blueprint shows each step the agent takes and every point where it stops for you, before we build a thing.',
-    painsTitle: 'Sound *familiar?*',
+    how: 'Your Clueprint shows each step the agent takes and every point where it stops for you, before we build a thing.',
+    painsTitle: 'Spot the *clues*',
     pains: [
       { pain: 'Answering the inbox is someone’s whole day.', fix: 'An agent sorts every message and drafts the replies; you send them.' },
       { pain: 'The same data gets copied from one sheet into another.', fix: 'It moves the data between your tools, checks it, and keeps a log.' },
       { pain: 'Leads go cold because nobody follows up in time.', fix: 'A follow-up goes out within minutes, in your words.' },
       { pain: 'The answer is in a document somewhere. Nobody can find it.', fix: 'An assistant that has read your documents and shows where it found the answer.' },
     ],
-    journeyTitle: 'How your AI workflow *comes to life*',
+    journeyTitle: 'From clue to Clueprint *to product*',
     steps: [
       {
         title: 'Show us the work',
@@ -134,7 +133,7 @@ export const PATHS: Record<PathId, PathContent> = {
         get: 'A map of the hours going into repeat work',
       },
       {
-        title: 'We draw the blueprint',
+        title: 'We draw the Clueprint',
         text: 'What the agent does, which of your tools it uses, and exactly where it stops and asks you.',
         get: 'A plan you approve, with the time it should save',
       },
@@ -155,8 +154,7 @@ export const PATHS: Record<PathId, PathContent> = {
       },
     ],
     brief: {
-      subject: 'My AI workflow blueprint',
-      project: 'Your AI workflow',
+      subject: 'My AI workflow Clueprint',
       questions: 'What my business does:\n\nThe work we repeat every day or week:\n\nThe tools we use for it (email, sheets, a CRM...):\n\n',
     },
   },

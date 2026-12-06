@@ -13,8 +13,8 @@ import { PATHS, type PathId } from '@/content/paths';
 const NAV_ITEMS = [
   { href: '#journey', label: 'Journey' },
   { href: '#skills', label: 'Services' },
-  { href: '#projects', label: 'Work' },
-  { href: '#experience', label: 'Track Record' },
+  { href: '#projects', label: 'Cases' },
+  { href: '#experience', label: 'Investigators' },
   { href: '#education', label: 'Credentials' },
   { href: '#contact', label: 'Contact' },
 ] as const;
@@ -181,7 +181,7 @@ const SWITCH: { id: PathId; label: string; short: string }[] = [
 function PathSwitch() {
   const path = usePath() ?? 'software';
   return (
-    <div role="group" aria-label="Which blueprint" className="mr-1 flex rounded-full bg-foreground/10 p-0.5">
+    <div role="group" aria-label="Which Clueprint" className="mr-1 flex rounded-full bg-foreground/10 p-0.5">
       {SWITCH.map((item) => {
         const on = path === item.id;
         return (

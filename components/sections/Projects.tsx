@@ -17,7 +17,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      title="Blueprints we’ve *built*"
+      title="Cases *closed*"
       description="Enterprise, full-stack and applied-AI work. Some of it public, some kept general where the work is the client's to show."
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">

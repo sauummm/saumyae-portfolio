@@ -23,23 +23,22 @@ export function Contact() {
   )}`;
   // The sheet's title block, filled in for the visitor: theirs, waiting on the brief.
   const titleBlock = [
-    { k: 'Project', v: content.brief.project },
+    { k: 'Case', v: 'Yours' },
     { k: 'Client', v: 'You' },
-    { k: 'Status', v: 'Waiting for your brief' },
-    { k: 'Sheet', v: '1 of 1' },
+    { k: 'Status', v: 'Waiting for your first clue' },
   ];
 
   return (
     <Section
       id="contact"
-      title="Your blueprint is *a click away*"
-      description="Tell us what you do and what you want. We reply with the next step, and the first lines of your blueprint."
+      title="Got a clue? *Let’s draw it.*"
+      description="Tell us what you do and what you want. We reply with the next step, and the first lines of your Clueprint."
     >
       <Reveal y={50}>
         <div className="glass relative overflow-hidden rounded-[2.5rem] p-8 sm:p-12 lg:p-16">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="glass-chip inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground">
-              Taking on new blueprints
+              Taking on new cases
             </span>
             <span className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -54,7 +53,7 @@ export function Contact() {
               className="group inline-flex max-w-full flex-wrap items-end gap-x-5 gap-y-3 text-[clamp(2.4rem,6.4vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="relative">
-                Start your blueprint
+                Start your Clueprint
                 <span
                   className="absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-foreground transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                   aria-hidden="true"

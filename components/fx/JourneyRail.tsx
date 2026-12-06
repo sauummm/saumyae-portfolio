@@ -8,14 +8,14 @@ import { useGateOpen } from '@/components/path/PathProvider';
 
 /** The journey, in the order the page tells it: one stop per section. */
 const STAGES = [
-  { id: 'brief', label: 'Your blueprint, chosen' },
-  { id: 'fit', label: 'What it fixes' },
-  { id: 'journey', label: 'How it comes to life' },
+  { id: 'brief', label: 'Your clue, chosen' },
+  { id: 'fit', label: 'Spot the clues' },
+  { id: 'journey', label: 'Clue to product' },
   { id: 'skills', label: 'What we build with' },
-  { id: 'projects', label: 'Built before' },
-  { id: 'experience', label: 'Track record' },
+  { id: 'projects', label: 'Cases closed' },
+  { id: 'experience', label: 'The investigators' },
   { id: 'education', label: 'Credentials' },
-  { id: 'contact', label: 'Your blueprint' },
+  { id: 'contact', label: 'Your Clueprint' },
 ];
 
 /**

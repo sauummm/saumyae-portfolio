@@ -18,7 +18,7 @@ export function Fit() {
       id="fit"
       key={content.id}
       title={content.painsTitle}
-      description={`If one of these is your week, ${content.phrase} are where your blueprint starts.`}
+      description={`If one of these is your week, ${content.phrase} are where your Clueprint starts.`}
     >
       <AnimatePresence mode="wait">
         <motion.ul

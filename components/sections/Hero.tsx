@@ -326,7 +326,7 @@ function BigTitle({ heading = false }: { heading?: boolean }) {
         aria-label="The Clueprint"
         className="text-3d whitespace-nowrap text-[clamp(2.4rem,9.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.055em] text-foreground"
       >
-        The <span className="relative inline-block">C<ClueRing /></span>lueprint
+        The <ClueC />lueprint
       </Tag>
       <p className="mt-4 hidden font-serif text-[clamp(1.1rem,1.5vw,1.5rem)] italic text-foreground md:block">
         Every great build starts with a clue.
@@ -336,11 +336,13 @@ function BigTitle({ heading = false }: { heading?: boolean }) {
 }
 
 /**
- * The clue in the name: a magnifying-glass ring drawn round the C in the
- * same thin ink line as the blueprint, once, as the page loads. Drawn in
+ * The clue in the name. The C starts a little small; a magnifying glass
+ * draws itself round it in the blueprint's thin ink line, handle out to
+ * the lower left, and the C swells under the lens. Once, on load. Drawn in
  * the letter's own colour, so it changes with the sheet like the rest.
+ * With reduced motion, the finished state shows straight away.
  */
-function ClueRing() {
+function ClueC() {
   const still = useReducedMotion();
   const draw = (delay: number, duration: number) =>
     still
@@ -351,14 +353,24 @@ function ClueRing() {
           transition: { pathLength: { delay, duration, ease: [0.65, 0, 0.35, 1] as const }, opacity: { delay, duration: 0.01 } },
         };
   return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      aria-hidden="true"
-      className="pointer-events-none absolute left-[-0.09em] top-[0.02em] h-[0.92em] w-[0.92em] overflow-visible opacity-80"
-    >
-      <motion.circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth={3} strokeLinecap="round" {...draw(0.5, 1.1)} />
-      <motion.path d="M81 81 L104 104" stroke="currentColor" strokeWidth={5} strokeLinecap="round" {...draw(1.5, 0.35)} />
-    </svg>
+    <span className="relative inline-block">
+      <motion.span
+        className="inline-block origin-[50%_55%]"
+        initial={still ? false : { scale: 0.8 }}
+        animate={{ scale: 1.1 }}
+        transition={{ delay: 1.75, type: 'spring', stiffness: 170, damping: 13 }}
+      >
+        C
+      </motion.span>
+      <svg
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-0.2em] top-[-0.09em] h-[1.14em] w-[1.14em] overflow-visible opacity-80"
+      >
+        <motion.circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" {...draw(0.5, 1.1)} />
+        <motion.path d="M19 81 L-6 106" stroke="currentColor" strokeWidth={4.5} strokeLinecap="round" {...draw(1.5, 0.35)} />
+      </svg>
+    </span>
   );
 }
